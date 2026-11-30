@@ -1,3 +1,7 @@
+## 2026-11-30 - Star Pillow in Rewire
+
+- **Extracting or rewiring** in State Toggles now names both documented Star Pillow triggers. The same checkbox doubles Stamina Regeneration while extracting from a Machine or working on a Rewire panel in The Labs. [Star Pillow revision 284913](https://dandys-world-robloxhorror.fandom.com/wiki/Star_Pillow?oldid=284913)
+
 ## 2026-11-26 - Astro rework and Labs cover
 
 - Astro has 125 Stamina and 1.20 Extraction Speed, with current portraits for Astro and Twisted Astro. Nap Time in Team Abilities represents a single received pulse and applies +50% Stamina Regeneration for the selected scenario. The ability description gives the duration of ten seconds and the Stamina restore. The Explorer models the active buff as a manual snapshot. [Astro](https://dandysworldwiki.org/wiki/astro/) [Changelog revision 282866](https://dandys-world-robloxhorror.fandom.com/wiki/Changelog/2026?oldid=282866)

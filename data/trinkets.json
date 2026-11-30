@@ -646,7 +646,7 @@
     },
     {
       "name": "Star Pillow",
-      "effect": "Increases Stamina Regeneration by 100% while extracting from a Machine.",
+      "effect": "Increases Stamina Regeneration by 100% while extracting from a Machine or working on a Rewire panel in The Labs.",
       "image": "trinket_star_pillow.png",
       "category": "stamina",
       "rarity": "main",

@@ -37,7 +37,7 @@ test('Gumballs applies one selected use and resets when removed', async ({ page 
     await expect(outcome).toHaveValue('');
     const stateToggles = page.getByRole('region', { name: 'State Toggles' });
     await expect(stateToggles.getByLabel('Observed Gumballs result')).toBeVisible();
-    await expect(stateToggles.getByRole('checkbox', { name: 'Extracting from a Machine' })).toBeHidden();
+    await expect(stateToggles.getByRole('checkbox', { name: 'Extracting or rewiring' })).toBeHidden();
 });
 
 test('Keyboard users can activate and remove the Gumballs scenario', async ({ page }) => {
@@ -119,11 +119,12 @@ test('Astro shows the reworked stats and one teammate Nap Time snapshot', async 
     await expect(finalCell(page, 'Stamina Regeneration')).toHaveText('2.4/s');
 });
 
-test('Star Pillow applies extraction regeneration from State Toggles and resets when removed', async ({ page }) => {
+test('Star Pillow applies its extraction or Rewire bonus from State Toggles and resets when removed', async ({ page }) => {
     await page.locator('[data-toon-id="poppy"]').click();
     const pillow = page.locator('[data-trinket-id="star_pillow"]');
+    await expect(pillow).toHaveAttribute('title', /Rewire panel in The Labs/);
     const stateToggles = page.getByRole('region', { name: 'State Toggles' });
-    const extracting = stateToggles.getByRole('checkbox', { name: 'Extracting from a Machine' });
+    const extracting = stateToggles.getByRole('checkbox', { name: 'Extracting or rewiring' });
     const regeneration = finalCell(page, 'Stamina Regeneration');
     await expect(stateToggles).toBeHidden();
     await pillow.click();
