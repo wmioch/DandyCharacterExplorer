@@ -1,3 +1,7 @@
+## 2026-12-02 - Twisted Dyle in The Labs
+
+- The speed comparison tooltip identifies the standard maximum and explains that Dyle has a lower chase maximum in The Labs. The wiki gives no numeric Labs maximum. [Twisted Dyle revision 285440](https://dandys-world-robloxhorror.fandom.com/wiki/Twisted_Dyle?oldid=285440)
+
 ## 2026-11-30 - Star Pillow in Rewire
 
 - **Extracting or rewiring** in State Toggles now names both documented Star Pillow triggers. The same checkbox doubles Stamina Regeneration while extracting from a Machine or working on a Rewire panel in The Labs. [Star Pillow revision 284913](https://dandys-world-robloxhorror.fandom.com/wiki/Star_Pillow?oldid=284913)

@@ -262,9 +262,9 @@ test('Dyle speed cells retain maximum-profile qualification after sorting', asyn
     await page.locator('#sort-name').click();
     const dyle = page.locator('.twisted-table-compact tbody tr').filter({ hasText: 'Twisted Dyle' });
     await expect(dyle).toHaveCount(1);
-    await expect(dyle.locator('.speed-value').first()).toHaveAttribute('title', /highest|maximum/i);
+    await expect(dyle.locator('.speed-value').first()).toHaveAttribute('title', /highest speeds.*lower in The Labs/i);
     await page.locator('#sort-speed').click();
-    await expect(dyle.locator('.speed-value').first()).toHaveAttribute('title', /highest|maximum/i);
+    await expect(dyle.locator('.speed-value').first()).toHaveAttribute('title', /highest speeds.*lower in The Labs/i);
 });
 
 test('Connie and Squirm remain neutral N/A through sorting and Suppression', async ({ page }) => {
