@@ -19,7 +19,7 @@ const DataLoader = {
         try {
             const [statMappings, toons, trinkets, items, twisteds] = await Promise.all([
                 fetch('data/stat-mappings.json').then(r => r.json()),
-                fetch('data/toons.json?v=20261126.1').then(r => r.json()),
+                fetch('data/toons.json?v=20261204.1').then(r => r.json()),
                 fetch('data/trinkets.json?v=20261130.1').then(r => r.json()),
                 fetch('data/items.json?v=20261122.4').then(r => r.json()),
                 fetch('data/twisteds.json?v=20261202.1').then(r => r.json())

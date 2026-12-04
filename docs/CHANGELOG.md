@@ -1,3 +1,8 @@
+## 2026-12-04 - Labs exclusions
+
+- Gigi's Surprise! description now includes Labs-exclusive items among the excluded rewards. [Gigi revision 285862](https://dandys-world-robloxhorror.fandom.com/wiki/Gigi?oldid=285862)
+- Cards & Debuffs explains that TIME'S UP is unavailable in The Labs. [Cards revision 286069](https://dandys-world-robloxhorror.fandom.com/wiki/Cards?oldid=286069)
+
 ## 2026-12-02 - Twisted Dyle in The Labs
 
 - The speed comparison tooltip identifies the standard maximum and explains that Dyle has a lower chase maximum in The Labs. The wiki gives no numeric Labs maximum. [Twisted Dyle revision 285440](https://dandys-world-robloxhorror.fandom.com/wiki/Twisted_Dyle?oldid=285440)
