@@ -271,6 +271,19 @@
 
                     <section id="state-toggles" class="state-toggles" aria-labelledby="state-toggles-heading" hidden>
                         <h3 id="state-toggles-heading" class="section-heading">State Toggles</h3>
+                        <div id="coal-context" class="held-item-control" hidden>
+                            <label for="coal-nearby">Coal · Nearby Twisteds</label>
+                            <select id="coal-nearby" class="filter-dropdown">
+                                <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
+                            </select>
+                        </div>
+                        <div id="icing-context" class="held-item-control" hidden>
+                            <label for="icing-missing">Peppermint Icing · Missing team Hearts</label>
+                            <select id="icing-missing" class="filter-dropdown">
+                                <option>0</option><option>1</option><option>2</option><option value="3">3 or more</option>
+                            </select>
+                            <small>Include Ginger’s missing Hearts.</small>
+                        </div>
                         <div id="star-pillow-container" hidden>
                             <label class="ability-checkbox">
                                 <input id="extracting-from-machine" type="checkbox" aria-describedby="star-pillow-help">
@@ -367,6 +380,10 @@
                         <h3 class="section-heading">Debuffs</h3>
                         <p class="machine-stats-help">Left click to increase a debuff; right click to decrease. Levels stay active for this calculation.</p>
                         <div class="scenario-icon-grid" id="debuff-icons"></div>
+                        <label class="ability-checkbox">
+                            <input type="checkbox" id="crumby">
+                            <span>Crumby · −10% extraction speed, −30% stamina regeneration</span>
+                        </label>
                         <p id="debuff-immunity-note" class="machine-stats-help" hidden>This Toon is immune to applied debuffs. Trinket drawbacks still apply.</p>
                         <p id="train-whistle-immunity-note" class="machine-stats-help" hidden>Train Whistle blocks the Slow debuff only. Other debuffs and trinket drawbacks still apply.</p>
                         <h3 class="section-heading">Cards</h3>

@@ -102,6 +102,10 @@ const Calculator = {
             modifiers.staminaRegen.multiplicative.push({ value: -0.5, cap: null });
         }
         if (scenario?.debuffs && toon.ability?.targetStat !== 'debuffImmunity') {
+            if (scenario.debuffs.crumby) {
+                modifiers.extractionSpeed.multiplicative.push({ value: -0.10, cap: null });
+                modifiers.staminaRegen.multiplicative.push({ value: -0.30, cap: null });
+            }
             const slowBlockedByTrainWhistle = trinkets.some(entry => (entry.trinket || entry).id === 'train_whistle');
             const statusRules = {
                 slow: ['movementSpeed', [0, 0.15, 0.25, 0.5]],
@@ -654,6 +658,15 @@ const Calculator = {
 
         trinkets.forEach(trinketEntry => {
             const trinket = trinketEntry.trinket || trinketEntry;
+            if (trinket?.id === 'coal_trinket' && Number.isInteger(scenario?.nearbyTwisteds)) {
+                const nearby = Math.max(0, Math.min(4, scenario.nearbyTwisteds));
+                modifiers.movementSpeed.multiplicative.push({ value: 0.015 * nearby, cap: null });
+                modifiers.stealth.additive -= nearby * (toon.id === 'coal' ? 2.5 : 1.25);
+            }
+            if (trinket?.id === 'peppermint_icing' && toon.id === 'ginger' && Number.isInteger(scenario?.missingTeamHearts)) {
+                const missing = Math.max(0, Math.min(3, scenario.missingTeamHearts));
+                modifiers.movementSpeed.multiplicative.push({ value: 0.05 * missing, cap: null });
+            }
             // A successful painting's short speed snapshot is independent of extracting from paint.
             if (trinket?.id === 'paint_bucket' && toon?.id === 'brusha' && scenario?.paintBucketBoost
                 && trinket.afterMachineBuffEffect) {
@@ -1023,6 +1036,8 @@ const Calculator = {
             teamSize: state.teamSize || 1,
             skillCheckSuccessRate: state.skillCheckSuccessRate ?? 1.0,
             machineCompletionCount: Number.isFinite(Number(state.machineCompletionCount)) ? Number(state.machineCompletionCount) : 1,
+            nearbyTwisteds: state.nearbyTwisteds || 0,
+            missingTeamHearts: state.missingTeamHearts || 0,
             heldItemCount: state.heldItemCount || 0,
             extractingFromMachine: state.extractingFromMachine === true,
             floorParity: state.floorParity,
@@ -1058,7 +1073,7 @@ const Calculator = {
             state.selectedConditionalStat,
             state.teamSize || 1,
             Number.isFinite(Number(state.machineCompletionCount)) ? Number(state.machineCompletionCount) : 1,
-            (state.floorParity || state.paintBucketBoost || state.extractingFromMachine) ? { floorParity: state.floorParity, panicMode: false, heldItemCount: state.heldItemCount || 0, extractingFromMachine: state.extractingFromMachine === true, abilityStacks: state.abilityStacks, debuffs: state.debuffs, customStats: state.customStats, cards: state.cards, paintBucketBoost: state.paintBucketBoost } : null
+            (state.floorParity || state.paintBucketBoost || state.extractingFromMachine || state.debuffs?.crumby || state.nearbyTwisteds || state.missingTeamHearts) ? { nearbyTwisteds: state.nearbyTwisteds, missingTeamHearts: state.missingTeamHearts, floorParity: state.floorParity, panicMode: false, heldItemCount: state.heldItemCount || 0, extractingFromMachine: state.extractingFromMachine === true, abilityStacks: state.abilityStacks, debuffs: state.debuffs, customStats: state.customStats, cards: state.cards, paintBucketBoost: state.paintBucketBoost } : null
         );
     },
 

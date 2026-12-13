@@ -124,24 +124,14 @@
     },
     {
       "name": "Coal (Trinket)",
-      "effect": "Decreases Stealth by 10% and Walk and Run Speed by 10%.",
+      "effect": "Each nearby Twisted adds 1.5% movement speed and removes 1.25 Stealth (2.5 for Coal). Select up to four in State Toggles.",
       "image": "trinket_coal_trinket.png",
       "category": "movement_speed",
       "rarity": "event",
       "id": "coal_trinket",
       "filterCategories": ["movementSpeed", "stealth"],
-      "effects": [
-        {
-          "targetStat": "stealth",
-          "value": -0.10,
-          "applicationType": "multiplicative"
-        },
-        {
-          "targetStat": "movementSpeed",
-          "value": -0.10,
-          "applicationType": "multiplicative"
-        }
-      ]
+      "conditional": true,
+      "effects": []
     },
     {
       "name": "Coin Purse",
@@ -482,13 +472,12 @@
     },
     {
       "name": "Peppermint Icing",
-      "effect": "Grants 30 stamina after using an active ability. Does not work with Bassie.",
+      "effect": "Ginger gains 5% movement speed per missing team Heart, up to 15%. Set missing Hearts in State Toggles. Using an active ability restores 30 stamina except for Bassie. This does not raise capacity.",
       "image": "trinket_peppermint_icing.png",
       "category": "stamina",
       "rarity": "event",
       "id": "peppermint_icing",
-      "filterCategory": "stamina",
-      "hidden": true,
+      "filterCategories": ["movementSpeed", "stamina"],
       "conditional": true
     },
     {
@@ -722,7 +711,7 @@
     },
     {
       "name": "Toy Kit",
-      "effect": "If your Toon has a ring-based aura ability, increase the radius by 25%.",
+      "effect": "Allows a second active ability use within 10 seconds. Using it again extends the cooldown by 50%.",
       "image": "trinket_toy_kit.png",
       "category": "other",
       "rarity": "event",

@@ -161,7 +161,7 @@
       "ability": {
         "id": "bobette_precious_packaging",
         "name": "Precious Packaging",
-        "description": "(Active) This Toon can duck and cover herself into a gift box for 8 seconds, in which she is invincible yet unable to move.",
+        "description": "(Active) Bobette becomes invincible inside a gift box for up to 8 seconds. Movement while boxed is not modeled.",
         "effectType": "defense",
         "targetStat": "invincibility",
         "value": 8.0,
@@ -311,7 +311,7 @@
     {
       "id": "coal",
       "name": "Coal",
-      "description": "Coal is a dog-like rock Toon who can sniff out and highlight items for the entire team.",
+      "description": "Coal is a rock dog who leaves a trail of snow to break a chase.",
       "baseStats": {
         "walkSpeed": 17.5,
         "runSpeed": 27.5,
@@ -331,12 +331,12 @@
         "skillCheckAmount": 2
       },
       "ability": {
-        "id": "coal_scout",
-        "name": "Scout",
-        "description": "(Active) This Toon can sniff out items across the map, causing items to be highlighted for all Toons for 10 seconds. Has a cooldown of 30.",
-        "effectType": "detection",
-        "targetStat": "itemHighlight",
-        "value": 10.0,
+        "id": "coal_avalanche",
+        "name": "Avalanche!",
+        "description": "(Active) Coal leaves a snow trail for 6 seconds. Snow blocks Twisted sight and breaks pursuit. Overlapping patches last longer.",
+        "effectType": "defense",
+        "targetStat": "lineOfSight",
+        "value": 6.0,
         "applicationType": "special",
         "affectsSelf": false,
         "stackable": false
@@ -1148,7 +1148,7 @@
       "ability": {
         "id": "rudie_antler_charge",
         "name": "Antler Charge",
-        "description": "(Active) This Toon uses his antlers to quickly charge forward in a short burst, helping him escape tricky situations.",
+        "description": "(Active) Rudie charges forward for 0.4 seconds, adding 50 to Walk and Run Speed during the dash.",
         "effectType": "dash",
         "targetStat": "movementSpeed",
         "value": 50,

@@ -163,8 +163,9 @@
       "image": "twisteds/coal.png"
     },
     {
-      "id": "twisted_coal_blackout",
-      "name": "Twisted Coal (Blackout)",
+      "id": "twisted_coal_enraged",
+      "name": "Twisted Coal (Enraged)",
+      "notes": "Enraged speed while pursuing the satchel carrier. Intermediate speeds near the satchel are not modeled.",
       "rarity": "Event",
       "speeds": {
         "normal": {

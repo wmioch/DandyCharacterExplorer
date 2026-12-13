@@ -18,6 +18,8 @@ const App = {
         gumballsOutcome: '',
         customBuffIds: [], // Session-only selections from local custom definitions.
         extractingFromMachine: false, // Manual Star Pillow scenario.
+        nearbyTwisteds: 0,
+        missingTeamHearts: 0,
         heldItemCount: 0, // Manual inventory snapshot, independent of consumed Item buffs.
         selectedConditionalStat: null,
         skillCheckSuccessRate: 1.0,
@@ -253,6 +255,16 @@ const App = {
             this.updateDisplay();
         });
 
+        for (const [id, key] of [['coal-nearby', 'nearbyTwisteds'], ['icing-missing', 'missingTeamHearts']]) {
+            document.getElementById(id).addEventListener('change', event => {
+                this.state[key] = Number(event.target.value);
+                this.updateDisplay();
+            });
+        }
+        document.getElementById('crumby').addEventListener('change', event => {
+            this.state.debuffs.crumby = event.target.checked;
+            this.updateDisplay();
+        });
         document.getElementById('extracting-from-machine').addEventListener('change', event => {
             this.state.extractingFromMachine = event.target.checked;
             this.updateDisplay();
@@ -1471,7 +1483,7 @@ const App = {
             this.state.selectedConditionalStat,
             teamSize,
             this.state.machineCompletionCount,
-            { floorParity: this.state.floorParity, panicMode, floorOpening, heldItemCount: this.state.heldItemCount, extractingFromMachine: this.state.extractingFromMachine, abilityStacks: this.state.abilityStacks, debuffs: this.state.debuffs, customStats: this.state.customStats, cards: this.state.cards, paintBucketBoost: this.state.paintBucketBoost }
+            { floorParity: this.state.floorParity, panicMode, floorOpening, nearbyTwisteds: this.state.nearbyTwisteds, missingTeamHearts: this.state.missingTeamHearts, heldItemCount: this.state.heldItemCount, extractingFromMachine: this.state.extractingFromMachine, abilityStacks: this.state.abilityStacks, debuffs: this.state.debuffs, customStats: this.state.customStats, cards: this.state.cards, paintBucketBoost: this.state.paintBucketBoost }
         );
     },
 
@@ -1484,6 +1496,14 @@ const App = {
         if (!hasPaintBucketBoost) this.state.paintBucketBoost = false;
         document.getElementById('paint-bucket-container').hidden = !hasPaintBucketBoost;
         document.getElementById('paint-bucket-boost').checked = hasPaintBucketBoost && this.state.paintBucketBoost;
+        const hasCoal = Boolean(this._findEquippedTrinketEntry('coal_trinket'));
+        const hasIcing = this.state.selectedToon?.id === 'ginger' && Boolean(this._findEquippedTrinketEntry('peppermint_icing'));
+        if (!hasCoal) this.state.nearbyTwisteds = 0;
+        if (!hasIcing) this.state.missingTeamHearts = 0;
+        document.getElementById('coal-context').hidden = !hasCoal;
+        document.getElementById('icing-context').hidden = !hasIcing;
+        document.getElementById('coal-nearby').value = String(this.state.nearbyTwisteds);
+        document.getElementById('icing-missing').value = String(this.state.missingTeamHearts);
         const hasStarPillow = this.state.equippedTrinkets.some(entry => (entry.trinket || entry).id === 'star_pillow');
         if (!hasStarPillow) this.state.extractingFromMachine = false;
         document.getElementById('star-pillow-container').hidden = !hasStarPillow;
@@ -1510,6 +1530,8 @@ const App = {
         document.getElementById('pull-toy-stats-note').hidden = !hasPullToy;
         document.getElementById('pull-toy-twisted-note').hidden = !hasPullToy;
         const immune = this.state.selectedToon?.ability?.targetStat === 'debuffImmunity';
+        document.getElementById('crumby').disabled = immune;
+        document.getElementById('crumby').checked = !immune && Boolean(this.state.debuffs.crumby);
         document.getElementById('debuff-immunity-note').hidden = !immune;
         document.getElementById('train-whistle-immunity-note').hidden = !this.state.equippedTrinkets.some(entry => (entry.trinket || entry).id === 'train_whistle');
         document.querySelectorAll('[data-debuff]').forEach(input => {
@@ -1525,7 +1547,7 @@ const App = {
         // Update item counters
         UI.updateItemCounters(this.state.activeItems);
         const hasGumballs = this.state.activeItems.some(({ item }) => item.id === 'gumballs');
-        document.getElementById('state-toggles').hidden = !hasStarPillow && !hasGumballs;
+        document.getElementById('state-toggles').hidden = !hasStarPillow && !hasGumballs && !hasCoal && !hasIcing;
         document.getElementById('gumballs-outcome-container').hidden = !hasGumballs;
         document.querySelector('[data-item-id="gumballs"]')?.setAttribute('aria-pressed', String(hasGumballs));
         document.getElementById('gumballs-outcome').value = this.state.gumballsOutcome;
