@@ -1073,7 +1073,20 @@ const Calculator = {
             state.selectedConditionalStat,
             state.teamSize || 1,
             Number.isFinite(Number(state.machineCompletionCount)) ? Number(state.machineCompletionCount) : 1,
-            (state.floorParity || state.paintBucketBoost || state.extractingFromMachine || state.debuffs?.crumby || state.nearbyTwisteds || state.missingTeamHearts) ? { nearbyTwisteds: state.nearbyTwisteds, missingTeamHearts: state.missingTeamHearts, floorParity: state.floorParity, panicMode: false, heldItemCount: state.heldItemCount || 0, extractingFromMachine: state.extractingFromMachine === true, abilityStacks: state.abilityStacks, debuffs: state.debuffs, customStats: state.customStats, cards: state.cards, paintBucketBoost: state.paintBucketBoost } : null
+            (state.floorParity || state.paintBucketBoost || state.extractingFromMachine
+                || state.debuffs?.crumby || state.nearbyTwisteds || state.missingTeamHearts) ? {
+                nearbyTwisteds: state.nearbyTwisteds,
+                missingTeamHearts: state.missingTeamHearts,
+                floorParity: state.floorParity,
+                panicMode: false,
+                heldItemCount: state.heldItemCount || 0,
+                extractingFromMachine: state.extractingFromMachine === true,
+                abilityStacks: state.abilityStacks,
+                debuffs: state.debuffs,
+                customStats: state.customStats,
+                cards: state.cards,
+                paintBucketBoost: state.paintBucketBoost
+            } : null
         );
     },
 

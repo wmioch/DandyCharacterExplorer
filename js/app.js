@@ -1483,7 +1483,20 @@ const App = {
             this.state.selectedConditionalStat,
             teamSize,
             this.state.machineCompletionCount,
-            { floorParity: this.state.floorParity, panicMode, floorOpening, nearbyTwisteds: this.state.nearbyTwisteds, missingTeamHearts: this.state.missingTeamHearts, heldItemCount: this.state.heldItemCount, extractingFromMachine: this.state.extractingFromMachine, abilityStacks: this.state.abilityStacks, debuffs: this.state.debuffs, customStats: this.state.customStats, cards: this.state.cards, paintBucketBoost: this.state.paintBucketBoost }
+            {
+                floorParity: this.state.floorParity,
+                panicMode,
+                floorOpening,
+                nearbyTwisteds: this.state.nearbyTwisteds,
+                missingTeamHearts: this.state.missingTeamHearts,
+                heldItemCount: this.state.heldItemCount,
+                extractingFromMachine: this.state.extractingFromMachine,
+                abilityStacks: this.state.abilityStacks,
+                debuffs: this.state.debuffs,
+                customStats: this.state.customStats,
+                cards: this.state.cards,
+                paintBucketBoost: this.state.paintBucketBoost
+            }
         );
     },
 

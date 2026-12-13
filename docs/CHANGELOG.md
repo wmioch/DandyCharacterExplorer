@@ -1,3 +1,9 @@
+## 2026-12-14 - Christmas scenarios
+
+- State Toggles now counts nearby Twisteds for [Coal](https://dandys-world-robloxhorror.fandom.com/wiki/Coal_(Trinket)?oldid=289403) and missing team Hearts for Ginger with [Peppermint Icing](https://dandys-world-robloxhorror.fandom.com/wiki/Peppermint_Icing?oldid=289051). Restoring spent stamina does not increase capacity.
+- [Crumby](https://dandys-world-robloxhorror.fandom.com/wiki/Twisted_Ginger?oldid=289583) in Cards & Debuffs models reduced regeneration and extraction as a constant snapshot while selected.
+- Updated Coal’s Avalanche!, Rudie’s dash, Bobette’s description and Toy Kit. [Twisted Coal](https://dandys-world-robloxhorror.fandom.com/wiki/Twisted_Coal?oldid=289671) now labels the faster profile Enraged.
+
 ## 2026-12-04 - Labs exclusions
 
 - Gigi's Surprise! description now includes Labs-exclusive items among the excluded rewards. [Gigi revision 285862](https://dandys-world-robloxhorror.fandom.com/wiki/Gigi?oldid=285862)

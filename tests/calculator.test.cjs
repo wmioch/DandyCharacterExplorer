@@ -226,3 +226,36 @@ test('Paint Bucket speed is a Brusha-only independent snapshot; ordinary flat Ch
     state.equippedTrinkets = [];
     close(stats(e, state).walkSpeed, 15);
 });
+
+test('Coal uses nearby Twisteds and a flat Toon-specific stealth penalty', () => {
+    const e = loadEngine();
+    const state = scenario(e.DataLoader.getToon('poppy'), { equippedTrinkets: [e.DataLoader.getTrinket('coal_trinket')] });
+    close(stats(e, state).walkSpeed, 15);
+    state.nearbyTwisteds = 1;
+    close(stats(e, state).stealth, 8.75);
+    close(stats(e, state).runSpeed, 25 * 1.015);
+    state.selectedToon = e.DataLoader.getToon('coal');
+    state.nearbyTwisteds = 4;
+    close(stats(e, state).stealth, 0);
+    close(stats(e, state).walkSpeed, 17.5 * 1.06);
+});
+
+test('Peppermint Icing applies only to Ginger and caps at three missing Hearts', () => {
+    const e = loadEngine();
+    const state = scenario(e.DataLoader.getToon('ginger'), {
+        equippedTrinkets: [e.DataLoader.getTrinket('peppermint_icing')], missingTeamHearts: 5
+    });
+    close(stats(e, state).runSpeed, 22.5 * 1.15);
+    close(stats(e, state).stamina, 150);
+    state.selectedToon = e.DataLoader.getToon('poppy');
+    close(stats(e, state).runSpeed, 25);
+});
+
+test('Crumby affects extraction forecasts and regeneration unless immune', () => {
+    const e = loadEngine();
+    const state = scenario(e.DataLoader.getToon('poppy'), { debuffs: { crumby: true } });
+    close(stats(e, state).staminaRegen, 1.68);
+    close(e.Calculator.calculateMachineStatsFromState(state).default.defaultTime, 50);
+    state.selectedToon = e.DataLoader.getToon('ribecca');
+    close(stats(e, state).extractionSpeed, 1);
+});
