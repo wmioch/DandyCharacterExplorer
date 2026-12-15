@@ -1,3 +1,7 @@
+## 2026-12-16 - Twisted Bobette
+
+- Corrected [regular Twisted Bobette](https://dandys-world-robloxhorror.fandom.com/wiki/Twisted_Bobette?oldid=290542) to walk at 8 normally, 9.6 in Panic and 9.2 with Suppression. The tooltip explains why [Experimental Bobette](https://dandys-world-robloxhorror.fandom.com/wiki/Twisted_Bobette/HM-001-EX-01?oldid=290543) has the same chase comparisons despite walking faster.
+
 ## 2026-12-14 - Christmas scenarios
 
 - State Toggles now counts nearby Twisteds for [Coal](https://dandys-world-robloxhorror.fandom.com/wiki/Coal_(Trinket)?oldid=289403) and missing team Hearts for Ginger with [Peppermint Icing](https://dandys-world-robloxhorror.fandom.com/wiki/Peppermint_Icing?oldid=289051). Restoring spent stamina does not increase capacity.

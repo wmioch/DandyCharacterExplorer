@@ -68,18 +68,19 @@
       "rarity": "Event",
       "speeds": {
         "normal": {
-          "walk": 8.5,
+          "walk": 8.0,
           "run": 25.0
         },
         "panic": {
-          "walk": 10.2,
+          "walk": 9.6,
           "run": 30.0
         },
         "panicSuppressed": {
-          "walk": 9.775,
+          "walk": 9.2,
           "run": 28.75
         }
       },
+      "notes": "Regular Twisted Bobette walks at 8. Experimental Bobette (HM-001-EX-01) walks at 8.5 and has the same chase speeds normally, in Panic and with Suppression.",
       "image": "twisteds/bobette.png"
     },
     {
