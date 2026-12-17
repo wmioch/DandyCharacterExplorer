@@ -1,3 +1,8 @@
+## 2026-12-18 - Christmas pickup and speed notes
+
+- [Ornament pickups](https://dandys-world-robloxhorror.fandom.com/wiki/Ornaments?oldid=290936) give 5 in Gardenview and 3 in The Labs before bonuses.
+- The Twisted Bobette comparison covers the regular variant only. The [experimental profile](https://dandys-world-robloxhorror.fandom.com/wiki/Twisted_Bobette/HM-001-EX-01?oldid=291202) withdrew its speed values.
+
 ## 2026-12-16 - Twisted Bobette
 
 - Corrected [regular Twisted Bobette](https://dandys-world-robloxhorror.fandom.com/wiki/Twisted_Bobette?oldid=290542) to walk at 8 normally, 9.6 in Panic and 9.2 with Suppression. The tooltip explains why [Experimental Bobette](https://dandys-world-robloxhorror.fandom.com/wiki/Twisted_Bobette/HM-001-EX-01?oldid=290543) has the same chase comparisons despite walking faster.
