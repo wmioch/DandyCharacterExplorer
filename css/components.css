@@ -22,6 +22,7 @@
     gap: var(--spacing-sm);
     overflow-y: auto;
 }
+.toon-grid-item, .toon-grid-item * { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
 .feedback-textarea.custom-content-json { min-height: 260px; font-family: Consolas, monospace; line-height: 1.4; resize: vertical; }
 .custom-content-list { display: grid; gap: var(--spacing-xs); }
 .custom-content-row { display: flex; align-items: center; gap: var(--spacing-sm); padding: 6px 0; border-bottom: 1px solid var(--border-color); }
@@ -1185,3 +1186,26 @@ fieldset.machine-stats-slider-section > select {
     width: 100%;
     margin: 0.25rem 0 0.75rem;
 }
+
+.tab-navigation .tab-btn { min-width: 0; padding: 9px 3px; font-size: clamp(.75rem, 1.1vw, .9rem); overflow-wrap: anywhere; }
+#tab-twisted-group { gap: 10px; }
+.group-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.group-heading button, .group-options label, .scenario-note {
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px;
+    font-size: .88rem;
+    line-height: 1.4;
+}
+.group-heading button, .group-options label { cursor: pointer; }
+.group-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 5px; }
+.group-options label { display: flex; align-items: center; gap: 6px; overflow-wrap: anywhere; }
+.group-options label:has(:checked) { border-color: var(--accent-color); background: var(--bg-hover); }
+.group-options input, .scenario-note input { accent-color: var(--accent-color); }
+.scenario-note { margin: 4px 0; overflow-wrap: anywhere; }
+.scenario-note strong { color: var(--accent-color); }
+.scenario-note label { display: block; margin-bottom: 6px; cursor: pointer; }
+#group-results { flex: none; }
+#group-results p { margin: 3px 0; }

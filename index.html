@@ -44,7 +44,7 @@
     
     <!-- Stylesheets -->
     <link rel="stylesheet" href="css/main.css?v=20261122.2">
-    <link rel="stylesheet" href="css/components.css?v=20261118.2">
+    <link rel="stylesheet" href="css/components.css?v=20261219.1">
     <link rel="stylesheet" href="css/responsive.css">
     
     <!-- Structured Data (Schema.org - Rich Snippets) -->
@@ -269,6 +269,8 @@
                         <p class="empty-message">Select team to see abilities</p>
                     </div>
 
+                    <p class="scenario-note" id="toy-note" hidden><strong>Toy Kit</strong> · Use an active ability again within 10 seconds for a 50% longer cooldown. Reuse and cooldown are not simulated.</p>
+                    <p class="scenario-note" id="shortcut-note" hidden>See Machine Stats for instant machine effects. Times show normal extraction.</p>
                     <section id="state-toggles" class="state-toggles" aria-labelledby="state-toggles-heading" hidden>
                         <h3 id="state-toggles-heading" class="section-heading">State Toggles</h3>
                         <div id="coal-context" class="held-item-control" hidden>
@@ -317,6 +319,7 @@
                     <!-- Tab Navigation -->
                     <div class="tab-navigation">
                         <button class="tab-btn active" data-tab="twisted-speed">Twisted Speed</button>
+                        <button class="tab-btn" data-tab="twisted-group">Twisted Group</button>
                         <button class="tab-btn" data-tab="machine-stats">Machine Stats</button>
                         <button class="tab-btn" data-tab="cards-debuffs">Cards &amp; Debuffs</button>
                     </div>
@@ -391,8 +394,27 @@
                         <div class="scenario-icon-grid" id="card-icons"></div>
                     </div>
 
+                    <div id="tab-twisted-group" class="tab-content">
+                        <div class="group-heading">
+                            <strong id="group-count">Choose Twisteds</strong>
+                            <button type="button" id="clear-group">Clear group</button>
+                        </div>
+                        <div class="scenario-note" id="group-results" role="status"></div>
+                        <p class="machine-stats-help">Compare your build with the fastest chase in each scenario. Uses Twisted Speed profiles, including peak or enraged speeds where listed. Excludes non-chasers. Stamina, targeting and special attacks can still affect distraction.</p>
+                        <div id="group-options" class="group-options" role="group" aria-label="Chasing Twisteds"></div>
+                    </div>
+
                     <!-- Tab Content: Machine Stats -->
                     <div id="tab-machine-stats" class="tab-content">
+                        <div id="machine-shortcuts" class="scenario-note" hidden>
+                            <div id="remote-effect" hidden>
+                                <strong>Vee’s Remote</strong> · Once per floor
+                                <label><input type="checkbox" id="remote-eligible"> My first machine this floor, fewer than half complete</label>
+                                <p id="remote-result" role="status"></p>
+                            </div>
+                            <p id="valve-effect" hidden><strong>Valve</strong> · Instantly advances a machine while extracting it. Cannot be used on The Big One in The Labs.</p>
+                            <p>Sources differ on whether 1% remains. Times below show normal extraction without either shortcut. Combined use is not simulated.</p>
+                        </div>
                         <div class="machine-stats-container">
                             <!-- Skill Check Great Rate Slider at the top -->
                             <div class="machine-stats-slider-section">
@@ -705,11 +727,11 @@
     </div>
 
     <!-- Scripts -->
-    <script src="js/data-loader.js?v=20261218.1"></script>
+    <script src="js/data-loader.js?v=20261219.1"></script>
     <script src="js/custom-content.js?v=20261118.2"></script>
-    <script src="js/calculator.js?v=20261126.1"></script>
-    <script src="js/ui.js?v=20261126.1"></script>
-    <script src="js/app.js?v=20261122.4"></script>
+    <script src="js/calculator.js?v=20261219.1"></script>
+    <script src="js/ui.js?v=20261219.1"></script>
+    <script src="js/app.js?v=20261219.1"></script>
     <script src="js/feedback-config.js?v=20260413"></script>
     <script src="js/feedback.js?v=20261118"></script>
     <script>

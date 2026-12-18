@@ -453,7 +453,7 @@
     },
     {
       "name": "Valve",
-      "effect": "While extracting a Machine, instantly completes it upon use. (Cannot be used when not extracting a Machine.)",
+      "effect": "Instantly advances the machine you are extracting. Excludes The Big One in The Labs. See Machine Stats.",
       "duration": null,
       "category": "extraction",
       "rarity": "ultra_rare",

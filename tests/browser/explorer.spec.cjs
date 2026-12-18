@@ -357,3 +357,101 @@ test('Paint Bucket speed is independent of paint and resets on removal or Toon c
     await expect(speed).not.toBeChecked();
     await expect(page.locator('#ability-toggle-brusha_artistic_inspiration')).not.toBeChecked();
 });
+
+test('Soul Shield stages, reset and Soul Sword ownership', async ({ page }) => {
+    const knight = page.locator('[data-toon-id="soulvester"]');
+    const shield = page.locator('#ability-toggle-soulvester_soul_shield');
+    const defend = page.getByLabel(/After defending/);
+    await knight.click();
+    await expect(page.locator('.stat-hearts')).toHaveText('♥♥♥');
+    await expect(defend).toBeDisabled();
+    await shield.click();
+    await expect(finalCell(page, 'Walk Speed')).toHaveText('12.5');
+    await expect(finalCell(page, 'Run Speed')).toHaveText('22.5');
+    await defend.check();
+    await expect(finalCell(page, 'Walk Speed')).toHaveText('17.5');
+    await expect(finalCell(page, 'Run Speed')).toHaveText('27.5');
+    await shield.click();
+    await expect(finalCell(page, 'Walk Speed')).toHaveText('10.0');
+    await page.locator('[data-trinket-id="soul_sword"]').click();
+    await expect(page.locator('.stat-hearts')).toHaveText('♥♥♥♥');
+    await shield.click();
+    await page.locator('[data-toon-id="poppy"]').click();
+    await expect(page.locator('.stat-hearts')).toHaveText('♥♥♥');
+    await knight.click();
+    await expect(shield).not.toBeChecked();
+    await expect(defend).not.toBeChecked();
+});
+
+test('Twisted Group compares a build and clears choices', async ({ page }) => {
+    await page.locator('[data-tab="twisted-group"]').click();
+    const result = page.locator('#group-results');
+    await page.getByLabel('Astro', { exact: true }).press('Space');
+    await expect(result).toContainText('Astro at 19');
+    await page.getByLabel('Pebble', { exact: true }).check();
+    await expect(result).toContainText('Pebble');
+    await page.locator('[data-trinket-id="pull_toy"]').click();
+    await expect(result).toContainText('Start 10s');
+    await expect(page.locator('#group-count')).toHaveText('2 selected');
+    await page.locator('#clear-group').click();
+    await expect(result).toContainText('Select Twisteds');
+});
+
+test('Machine shortcuts and Toy Kit explain limits and reset', async ({ page }) => {
+    const remote = page.locator('[data-trinket-id="vees_remote"]');
+    const valve = page.locator('[data-item-id="valve"]');
+    await page.locator('[data-tab="machine-stats"]').click();
+    await remote.click();
+    await page.locator('#remote-eligible').check();
+    await expect(page.locator('#remote-result')).toContainText('Eligible');
+    await valve.press('Space');
+    await expect(page.locator('#valve-effect')).toBeVisible();
+    await expect(page.locator('#machine-shortcuts')).toContainText('1%');
+    await valve.click();
+    await expect(page.locator('#valve-effect')).toBeHidden();
+    await remote.click();
+    await expect(page.locator('#machine-shortcuts')).toBeHidden();
+    await remote.click();
+    await expect(page.locator('#remote-eligible')).not.toBeChecked();
+    await page.locator('[data-trinket-id="toy_kit"]').click();
+    await expect(page.locator('#toy-note')).toBeVisible();
+});
+
+test('Team hold ignores movement, cancellation and duplicate touch events', async ({ page }) => {
+    const tile = page.locator('[data-toon-id="poppy"]');
+    const touch = { pointerType: 'touch', isPrimary: true, pointerId: 7, bubbles: true };
+    await expect(tile).toHaveCSS('user-select', 'none');
+    for (const event of ['pointermove', 'pointercancel', 'pointerdown']) {
+        await tile.dispatchEvent('pointerdown', touch);
+        await tile.dispatchEvent(event, { ...touch, clientX: 20, isPrimary: event !== 'pointerdown' });
+        await page.waitForTimeout(500);
+        await expect(tile).not.toHaveClass(/team-selected/);
+    }
+    await tile.dispatchEvent('pointerdown', touch);
+    await expect(tile).toHaveClass(/team-selected/);
+    await tile.dispatchEvent('contextmenu', touch);
+    await tile.dispatchEvent('pointerup', touch);
+    await tile.dispatchEvent('click');
+    await expect(tile.locator('.toon-counter-overlay')).toHaveText('x1');
+    await expect(page.locator('[data-toon-id="boxten"]')).toHaveClass(/selected/);
+    if (await page.evaluate(() => navigator.maxTouchPoints)) await tile.tap();
+    else await tile.click();
+    await expect(tile).toHaveClass(/mixed-selected/);
+});
+
+test('Team hold with native Chromium touch input adds only one teammate', async ({ page, browserName, isMobile }) => {
+    test.skip(browserName !== 'chromium' || !isMobile, 'Chromium mobile input protocol');
+    const tile = page.locator('[data-toon-id="poppy"]');
+    await tile.scrollIntoViewIfNeeded();
+    const box = await tile.boundingBox();
+    const session = await page.context().newCDPSession(page);
+    await session.send('Input.dispatchTouchEvent', {
+        type: 'touchStart', touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }]
+    });
+    await page.waitForTimeout(850);
+    await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await expect(tile.locator('.toon-counter-overlay')).toHaveText('x1');
+    await expect(page.locator('[data-toon-id="boxten"]')).toHaveClass(/selected/);
+    await tile.tap();
+    await expect(tile).toHaveClass(/mixed-selected/);
+});

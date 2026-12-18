@@ -38,3 +38,7 @@ Regression boundaries retained:
 The isolated [Brusha painted-Machine candidate](brusha-painted-machine.md) adds relative Chance/Extraction arithmetic, player/team deduplication, independent Shelly stacking, persistent machine snapshots and Paint Bucket speed/reset checks. Desktop/mobile Chromium exercises the actual controls. These checks do not authorize release or validate unrelated preview features.
 
 The separate Azure feedback backend is unaffected. There is no backend contract suite in this change; no live provider writes or credential-backed tests are allowed by frontend validation.
+
+## Feedback scenarios
+
+Exercise Soul Shield stages and reset, Soul Sword ownership, group selection and clearing, and machine eligibility independently of normal machine forecasts. The team gesture tests cover movement, cancellation, multi-touch, duplicate context menus and a subsequent tap. The native touch protocol test runs only in mobile Chromium. WebKit emulation cannot establish physical iOS callout behavior.

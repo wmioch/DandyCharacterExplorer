@@ -100,16 +100,54 @@ const App = {
      */
     attachEventListeners() {
         const toonGrid = document.getElementById('toon-grid');
+        document.getElementById('group-options').addEventListener('change', () => this.updateDisplay());
+        document.getElementById('clear-group').addEventListener('click', () => {
+            document.querySelectorAll('#group-options input').forEach(input => { input.checked = false; });
+            this.updateDisplay();
+        });
+        document.getElementById('remote-eligible').addEventListener('change', () => this.updateDisplay());
+        const cancelToonHold = () => {
+            if (this._toonHold) clearTimeout(this._toonHold.timer);
+            this._toonHold = null;
+        };
+        const abandonHold = () => {
+            if (this._toonHold) this._handledTouchTeamGesture = { id: this._toonHold.id };
+            cancelToonHold();
+        };
+        document.addEventListener('pointerdown', event => {
+            if (event.pointerType === 'touch' && !event.isPrimary) abandonHold();
+        }, true);
         // Some touch browsers dispatch a click after a long-press contextmenu.
         // Keep that compatibility click from replacing the player Toon.
         toonGrid.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'touch' && !e.isPrimary) return;
+            cancelToonHold();
+            this._suppressToonClick = null;
+            this._handledTouchTeamGesture = null;
             const toonItem = e.target.closest('.toon-grid-item');
             this._lastToonPointer = toonItem ? {
                 id: toonItem.dataset.toonId,
                 type: e.pointerType
             } : null;
-            if (e.pointerType === 'touch') this._suppressToonClick = null;
+            if (e.pointerType === 'touch') {
+                const toonId = toonItem?.dataset.toonId;
+                if (!e.isPrimary || !toonId) return;
+                const hold = { pointerId: e.pointerId, id: toonId, x: e.clientX, y: e.clientY };
+                this._toonHold = hold;
+                hold.timer = setTimeout(() => {
+                    if (this._toonHold !== hold) return;
+                    this._handledTouchTeamGesture = { id: toonId };
+                    this._suppressToonClick = { ...this._handledTouchTeamGesture };
+                    this.handleTeamToonToggle(toonId);
+                }, 450);
+            }
         });
+        toonGrid.addEventListener('pointermove', (e) => {
+            const hold = this._toonHold;
+            if (hold?.pointerId === e.pointerId && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > 10) abandonHold();
+        });
+        toonGrid.addEventListener('pointerup', cancelToonHold);
+        ['pointercancel', 'pointerleave'].forEach(type => toonGrid.addEventListener(type, abandonHold));
         // Toon selection (grid) - left click for player
         toonGrid.addEventListener('click', (e) => {
             const toonItem = e.target.closest('.toon-grid-item');
@@ -122,7 +160,7 @@ const App = {
                 
                 const toonId = toonItem.dataset.toonId;
                 if (toonId) {
-                    if (this._suppressToonClick?.id === toonId && performance.now() < this._suppressToonClick.until) {
+                    if (this._suppressToonClick?.id === toonId) {
                         this._suppressToonClick = null;
                         return;
                     }
@@ -139,7 +177,10 @@ const App = {
                 const toonId = toonItem.dataset.toonId;
                 if (toonId) {
                     if (this._lastToonPointer?.type === 'touch' && this._lastToonPointer.id === toonId) {
-                        this._suppressToonClick = { id: toonId, until: performance.now() + 1500 };
+                        cancelToonHold();
+                        if (this._handledTouchTeamGesture?.id === toonId) return;
+                        this._handledTouchTeamGesture = { id: toonId };
+                        this._suppressToonClick = { id: toonId };
                     }
                     this.handleTeamToonToggle(toonId);
                 }
@@ -203,16 +244,16 @@ const App = {
         });
 
         const itemGrid = document.getElementById('active-items');
-        let suppressGumballsTouchClick = false;
-        itemGrid.addEventListener('pointerdown', () => { suppressGumballsTouchClick = false; });
+        let suppressedItem = null;
+        itemGrid.addEventListener('pointerdown', () => { suppressedItem = null; });
 
         // Items - left click to increment
         itemGrid.addEventListener('click', (e) => {
             const itemDiv = e.target.closest('.item-grid-item');
             if (itemDiv) {
                 const itemId = itemDiv.dataset.itemId;
-                if (itemId === 'gumballs' && suppressGumballsTouchClick && e.detail > 0) {
-                    suppressGumballsTouchClick = false;
+                if (itemId === suppressedItem && e.detail > 0) {
+                    suppressedItem = null;
                     return;
                 }
                 // Native button activation from a keyboard or assistive technology toggles the single use.
@@ -230,8 +271,8 @@ const App = {
             if (itemDiv) {
                 e.preventDefault();
                 const itemId = itemDiv.dataset.itemId;
-                if (itemId === 'gumballs' && (e.pointerType === 'touch' || e.sourceCapabilities?.firesTouchEvents)) {
-                    suppressGumballsTouchClick = true;
+                if (['gumballs', 'valve'].includes(itemId) && (e.pointerType === 'touch' || e.sourceCapabilities?.firesTouchEvents)) {
+                    suppressedItem = itemId;
                 }
                 this.handleItemDecrement(itemId);
             }
@@ -1262,7 +1303,8 @@ const App = {
         const existingItem = this.state.activeItems.find(i => i.item.id === itemId);
         const currentCount = existingItem ? existingItem.count : 0;
         
-        const newCount = Math.min(currentCount + 1, itemId === 'gumballs' ? 1 : 10);
+        const newCount = itemId === 'valve' ? 1 - currentCount
+            : Math.min(currentCount + 1, itemId === 'gumballs' ? 1 : 10);
         // Selecting another use clears the current Slow snapshot, not future Slow sources.
         if (itemId === 'eject_button' && newCount > currentCount) {
             this.state.debuffs.slow = 0;
@@ -1559,6 +1601,11 @@ const App = {
         
         // Update item counters
         UI.updateItemCounters(this.state.activeItems);
+        UI.updateShortcuts(selectedTrinketIds, this.state.activeItems);
+        const shield = this.state.selectedConditionalStat?.requiresAbility;
+        document.querySelectorAll('#conditional-stats input').forEach(input => {
+            input.disabled = !!shield && !Calculator._isAbilityEnabled(this.state.selectedToon.ability);
+        });
         const hasGumballs = this.state.activeItems.some(({ item }) => item.id === 'gumballs');
         document.getElementById('state-toggles').hidden = !hasStarPillow && !hasGumballs && !hasCoal && !hasIcing;
         document.getElementById('gumballs-outcome-container').hidden = !hasGumballs;
@@ -1569,6 +1616,7 @@ const App = {
         UI.updateTeamToonSelection(this.state.teamToons, this.state.selectedToon ? this.state.selectedToon.id : null);
         
         if (stats) {
+            UI.updateTwistedGroup(stats.final, panicStats?.final, openingStats?.final, this.state.cards.suppression, hasAlarm);
             // Update stats table (pass the selected toon for star ratings and conditional stat set)
             UI.updateStatsDisplay(stats, this.state.selectedToon, this.state.selectedConditionalStat, this.state.advancedMode, panicStats?.final, openingStats?.final);
             console.log('🔍 TOON STATS - Extraction Speed:', stats.final.extractionSpeed);

@@ -581,14 +581,21 @@
     },
     {
       "name": "Soul Sword",
-      "effect": "When a Twisted damages the user, the Twisted receives a 15% speed debuff for 30 seconds. Does not stack.",
+      "effect": "Soulvester gains 1 Heart while equipped; other Toons gain no Hearts. When a Twisted damages the user, it receives a 15% speed debuff for 30 seconds without stacking. The Twisted slowdown is not simulated here.",
       "image": "trinket_soul_sword.png",
       "category": "other",
       "rarity": "event",
       "id": "soul_sword",
       "filterCategory": "other",
-      "hidden": true,
-      "conditional": true
+      "conditional": true,
+      "effects": [
+        {
+          "targetStat": "hearts",
+          "value": 1,
+          "applicationType": "baseStatIncrease",
+          "requiredToonId": "soulvester"
+        }
+      ]
     },
     {
       "name": "Spare Bulb",
@@ -717,7 +724,6 @@
       "rarity": "event",
       "id": "toy_kit",
       "filterCategory": "other",
-      "hidden": true,
       "conditional": true
     },
     {
@@ -750,13 +756,12 @@
     },
     {
       "name": "Vee's Remote",
-      "effect": "Instantly completes the first Machine you extract from on any Floor, but only if the number of Machines completed is below 50%. Limit of 1 activation per Floor.",
+      "effect": "Once per floor, instantly advances the first machine you extract from if fewer than half are complete. See Machine Stats for eligibility.",
       "image": "trinket_vees_remote.png",
       "category": "extraction",
       "rarity": "main",
       "id": "vees_remote",
       "filterCategory": "extractionSpeed",
-      "hidden": true,
       "conditional": true
     },
     {

@@ -1338,7 +1338,7 @@
     {
       "id": "soulvester",
       "name": "Soulvester",
-      "description": "Soulvester is a knight Toon with extra armor who has an extra heart and is immune to ranged attacks.",
+      "description": "Soulvester is a ghostly knight Toon who can guard an ally with Soul Shield.",
       "baseStats": {
         "walkSpeed": 10,
         "runSpeed": 20,
@@ -1347,7 +1347,7 @@
         "stamina": 100,
         "skillCheckAmount": 3.0,
         "skillCheckChance": 0.25,
-        "hearts": 4
+        "hearts": 3
       },
       "starRatings": {
         "walkSpeed": 1,
@@ -1358,17 +1358,38 @@
         "skillCheckAmount": 5
       },
       "ability": {
-        "id": "soulvester_knightly_armor",
-        "name": "Knightly Armor",
-        "description": "(Passive) This Toon has an extra heart and is immune to damage from ranged attacks.",
-        "effectType": "immunity",
-        "targetStat": "rangedImmunity",
-        "value": 1.0,
+        "id": "soulvester_soul_shield",
+        "name": "Soul Shield",
+        "description": "Spend a Heart to guard an ally or yourself in solo play. Teleport to block the next hit and stun the attacker for 1.5s. Check Soul Shield to model guarding or the 2s boost after defending. Health shows capacity. Ordinary hit boosts are excluded.",
+        "effectType": "self",
         "applicationType": "special",
         "affectsSelf": true,
-        "stackable": false
+        "stackable": false,
+        "hasToggle": true,
+        "playerEffect": {
+          "special": true
+        }
       },
-      "conditionalStats": null
+      "conditionalStats": [
+        {
+          "id": "soulvester_guarding",
+          "name": "Guarding (+1 Speed Star)",
+          "requiresAbility": "soulvester_soul_shield",
+          "statModifiers": {
+            "walkSpeed": 12.5,
+            "runSpeed": 22.5
+          }
+        },
+        {
+          "id": "soulvester_after_defending",
+          "name": "After defending (+3 Speed Stars, 2s)",
+          "requiresAbility": "soulvester_soul_shield",
+          "statModifiers": {
+            "walkSpeed": 17.5,
+            "runSpeed": 27.5
+          }
+        }
+      ]
     },
     {
       "id": "sprout",

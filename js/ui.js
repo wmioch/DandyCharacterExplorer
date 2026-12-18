@@ -4,6 +4,64 @@
  */
 
 const UI = {
+    updateShortcuts(trinkets, items) {
+        const remote = trinkets.includes('vees_remote');
+        const valve = items.some(({ item }) => item.id === 'valve');
+        const eligible = document.getElementById('remote-eligible');
+        if (!remote) eligible.checked = false;
+        document.getElementById('toy-note').hidden = !trinkets.includes('toy_kit');
+        document.getElementById('shortcut-note').hidden = !remote && !valve;
+        document.getElementById('machine-shortcuts').hidden = !remote && !valve;
+        document.getElementById('remote-effect').hidden = !remote;
+        document.getElementById('remote-result').textContent = eligible.checked
+            ? 'Eligible · instant progress on this machine.' : 'Inactive · both conditions must hold.';
+        document.getElementById('valve-effect').hidden = !valve;
+        document.querySelector('[data-item-id="valve"]')?.setAttribute('aria-pressed', String(valve));
+    },
+
+    updateTwistedGroup(normal, panic = normal, opening, suppression, alarm) {
+        const options = document.getElementById('group-options');
+        const roster = DataLoader.getAllTwisteds().filter(t => !t.noChase && t.speeds.normal.run > 0)
+            .sort((a, b) => a.name.localeCompare(b.name));
+        const chosen = new Set(Array.from(options.querySelectorAll(':checked'), input => input.value));
+        const signature = JSON.stringify(roster.map(t => [t.id, t.name]));
+        if (options.dataset.roster !== signature) {
+            options.dataset.roster = signature;
+            options.replaceChildren(...roster.map(t => {
+                const label = document.createElement('label');
+                const input = document.createElement('input');
+                input.type = 'checkbox';
+                input.value = t.id;
+                input.checked = chosen.has(t.id);
+                label.append(input, t.name.replace(/^Twisted /, ''));
+                return label;
+            }));
+        }
+        const group = roster.filter(t => chosen.has(t.id));
+        const results = document.getElementById('group-results');
+        document.getElementById('group-count').textContent = group.length + ' selected';
+        results.textContent = group.length ? '' : 'Select Twisteds below to see when you need to run.';
+        if (!group.length) return;
+
+        const compare = (label, key, player) => {
+            const speed = Math.max(...group.map(t => t.speeds[key].run));
+            const leaders = group.filter(t => t.speeds[key].run === speed);
+            const names = leaders.map(t => t.name.replace(/^Twisted /, '')).join(', ');
+            const rating = Calculator.compareTwistedSpeed(player.walkSpeed, player.runSpeed, speed);
+            const verdict = { green: 'Walk keeps pace', yellow: 'Run to stay ahead', red: 'Cannot outrun' }[rating];
+            const line = document.createElement('p');
+            const heading = document.createElement('strong');
+            heading.textContent = label + ' · ' + verdict;
+            line.append(heading, document.createElement('br'), names + ' at ' + Number(speed.toFixed(3)));
+            results.append(line);
+        };
+        compare('Normal', 'normal', normal);
+        if (opening) compare('Start 10s', 'normal', opening);
+        const duration = alarm ? ' 10s' : '';
+        if (!suppression) compare('Panic' + duration, 'panic', panic);
+        compare('Suppressed Panic' + duration, 'panicSuppressed', panic);
+    },
+
     populateScenarioIcons(state, onChange) {
         const debuffs = [
             ['slow', 'Slow', '↘', 'Movement speed', [15, 25, 50]],
@@ -474,7 +532,7 @@ const UI = {
         const hiddenItemNames = [
             'Bandage', 'Basket', 'Bottle o\' Pop', 'Health Kit',
             'Ichor', 'Jawbreaker', 'Ornament', 'Pumpkin',
-            'Smoke Bomb', 'Tapes', 'Valve'
+            'Smoke Bomb', 'Tapes'
         ];
         
         const displayableItems = items.filter(item => 
@@ -492,25 +550,25 @@ const UI = {
             const imageFileName = item.image_name || `${item.id}.png`;
             const imagePath = `assets/images/items/${imageFileName}`;
             
-            const isGumballs = item.id === 'gumballs';
-            const itemDiv = document.createElement(isGumballs ? 'button' : 'div');
-            if (isGumballs) {
+            const singleUse = ['gumballs', 'valve'].includes(item.id);
+            const itemDiv = document.createElement(singleUse ? 'button' : 'div');
+            if (singleUse) {
                 itemDiv.type = 'button';
                 itemDiv.setAttribute('aria-label', item.name);
                 itemDiv.setAttribute('aria-pressed', 'false');
-                itemDiv.setAttribute('aria-controls', 'gumballs-outcome-container');
+                itemDiv.setAttribute('aria-controls', item.id === 'valve' ? 'valve-effect' : 'gumballs-outcome-container');
             }
             itemDiv.className = 'item-grid-item';
             itemDiv.dataset.itemId = item.id;
             itemDiv.title = `${item.name}\n${item.effect || ''}`;
             
             // Image/Placeholder container
-            const imgContainer = document.createElement(isGumballs ? 'span' : 'div');
+            const imgContainer = document.createElement(singleUse ? 'span' : 'div');
             imgContainer.className = 'item-grid-image';
             imgContainer.textContent = item.name.charAt(0).toUpperCase();
             
             // Counter overlay (initially hidden)
-            const counterOverlay = document.createElement(isGumballs ? 'span' : 'div');
+            const counterOverlay = document.createElement(singleUse ? 'span' : 'div');
             counterOverlay.className = 'item-counter-overlay';
             counterOverlay.textContent = '';
             counterOverlay.style.display = 'none';
@@ -622,7 +680,7 @@ const UI = {
                     <tr class="stat-group-${stat.group}">
                         <td class="stat-name">${stat.name}</td>
                         <td class="stat-stars stat-hearts">${stat.heartsHTML}</td>
-                        <td class="stat-base">${advancedMode ? this.baseStatEditor('hearts', statsResult.final.hearts, 'Health') : '-'}</td>
+                        <td class="stat-base">${advancedMode ? this.baseStatEditor('hearts', statsResult.originalBase.hearts, 'Health') : '-'}</td>
                         <td class="stat-modifier">-</td>
                         <td class="stat-final">-</td>
                     </tr>
@@ -1205,6 +1263,7 @@ const UI = {
                     checkbox.type = 'checkbox';
                     checkbox.className = 'ability-checkbox';
                     checkbox.id = `ability-toggle-${ability.id}`;
+                    checkbox.setAttribute('aria-label', ability.name);
                     checkbox.checked = false; // Default to off
                     
                     // Load saved state from localStorage (only for team abilities)
@@ -1260,6 +1319,8 @@ const UI = {
         container.style.display = 'block';
         const optionsDiv = container.querySelector('.stat-options');
         
+        container.querySelector('.section-heading').textContent = conditionalStats[0].requiresAbility
+            ? 'Soul Shield · enable below to choose' : 'Configuration';
         optionsDiv.innerHTML = conditionalStats.map((statSet, index) => `
             <label class="radio-option">
                 <input type="radio" name="stat-set" value="${statSet.id}" ${index === 0 ? 'checked' : ''}>

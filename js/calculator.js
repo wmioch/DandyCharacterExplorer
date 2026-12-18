@@ -43,8 +43,13 @@ const Calculator = {
         // Start with base stats
         let baseStats = { ...toon.baseStats };
 
+        // Ability-dependent snapshots apply only while their standard checkbox is checked.
+        const conditionalStatsEnabled = !conditionalStatSet?.requiresAbility || this._isAbilityEnabled(
+            [toon.ability, toon.ability2].find(ability => ability?.id === conditionalStatSet.requiresAbility)
+        );
+
         // Apply conditional stat set if selected (e.g., Looey's hearts, Razzle & Dazzle floors)
-        if (conditionalStatSet && conditionalStatSet.statModifiers) {
+        if (conditionalStatsEnabled && conditionalStatSet?.statModifiers) {
             baseStats = { ...baseStats, ...conditionalStatSet.statModifiers };
         }
 
@@ -78,7 +83,7 @@ const Calculator = {
         if (scenario?.cards?.timesUp) baseStats.stamina += 50;
 
         // Apply direct base stat increases from trinkets/items (e.g., Cooler's +50 stamina)
-        this._applyBaseStatIncreases(trinkets, items, baseStats, teamSize);
+        this._applyBaseStatIncreases(trinkets, items, baseStats, teamSize, toon);
 
         // Collect all multiplicative and additive modifiers by stat
         const modifiers = {
@@ -125,7 +130,7 @@ const Calculator = {
         }
 
         // Apply conditional modifier overrides (e.g., Looey's heart-based speed boost)
-        if (conditionalStatSet && conditionalStatSet.modifierOverrides) {
+        if (conditionalStatsEnabled && conditionalStatSet?.modifierOverrides) {
             Object.entries(conditionalStatSet.modifierOverrides).forEach(([stat, value]) => {
                 if (modifiers[stat]) {
                     modifiers[stat].multiplicative.push({ value: value, cap: null });
@@ -598,7 +603,7 @@ const Calculator = {
     /**
      * Apply direct base stat increases from trinkets/items (e.g., Cooler's +50 stamina)
      */
-    _applyBaseStatIncreases(trinkets, items, baseStats, teamSize) {
+    _applyBaseStatIncreases(trinkets, items, baseStats, teamSize, toon) {
         trinkets.forEach(trinketEntry => {
             const trinket = trinketEntry.trinket || trinketEntry;
             const count = trinketEntry.count || 1;
@@ -623,6 +628,7 @@ const Calculator = {
             if (trinket && trinket.effects) {
                 trinket.effects.forEach(effect => {
                     if (effect.applicationType === 'baseStatIncrease') {
+                        if (effect.requiredToonId && effect.requiredToonId !== toon?.id) return;
                         const stat = this._mapTargetStat(effect.targetStat);
                         if (baseStats[stat] !== undefined) {
                             baseStats[stat] += effect.value * count;
