@@ -420,7 +420,10 @@ test('Machine shortcuts and Toy Kit explain limits and reset', async ({ page }) 
 test('Team hold ignores movement, cancellation and duplicate touch events', async ({ page }) => {
     const tile = page.locator('[data-toon-id="poppy"]');
     const touch = { pointerType: 'touch', isPrimary: true, pointerId: 7, bubbles: true };
-    await expect(tile).toHaveCSS('user-select', 'none');
+    expect(await tile.evaluate(el => {
+        const style = getComputedStyle(el);
+        return style.userSelect || style.webkitUserSelect;
+    })).toBe('none');
     for (const event of ['pointermove', 'pointercancel', 'pointerdown']) {
         await tile.dispatchEvent('pointerdown', touch);
         await tile.dispatchEvent(event, { ...touch, clientX: 20, isPrimary: event !== 'pointerdown' });
