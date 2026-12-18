@@ -466,6 +466,7 @@ const UI = {
             return '';
         }
         
+        if (ability.teamEffect.guardedHearts === 1) return '+1 temporary Heart (once)';
         // Build effect description from teamEffect properties
         const effects = [];
         
@@ -658,6 +659,9 @@ const UI = {
         if (toon && toon.baseStats && toon.baseStats.hearts) {
             const hearts = statsResult.final.hearts;
             heartsHTML = hearts > 6 ? `♥ × ${hearts}` : '♥'.repeat(hearts);
+            if (statsResult.final.guardedHearts) {
+                heartsHTML += ' + <span class="guarded-heart" role="img" aria-label="One temporary Guarded Heart" title="Guarded for one attack. Clear the guard after use. Multiple guards do not stack.">♥</span>';
+            }
         }
         
         const stats = [

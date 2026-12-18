@@ -1360,7 +1360,7 @@
       "ability": {
         "id": "soulvester_soul_shield",
         "name": "Soul Shield",
-        "description": "Spend a Heart to guard an ally or yourself in solo play. Teleport to block the next hit and stun the attacker for 1.5s. Check Soul Shield to model guarding or the 2s boost after defending. Health shows capacity. Ordinary hit boosts are excluded.",
+        "description": "Spend a Heart to give an ally (yourself in solo play) one temporary blue Heart. Teleport to block the next hit and stun the attacker for 1.5s. Check Soul Shield to model guarding or the 2s boost after defending. Health shows capacity. Ordinary hit boosts are excluded.",
         "effectType": "self",
         "applicationType": "special",
         "affectsSelf": true,
@@ -1368,6 +1368,10 @@
         "hasToggle": true,
         "playerEffect": {
           "special": true
+        },
+        "teamEffect": {
+          "guardedHearts": 1,
+          "applicationType": "special"
         }
       },
       "conditionalStats": [

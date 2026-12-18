@@ -205,6 +205,10 @@
     line-height: 1;
 }
 
+.guarded-heart {
+    color: #CCCCFF;
+}
+
 /* Abilities Display */
 .abilities-display {
     display: flex;

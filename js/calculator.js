@@ -283,6 +283,13 @@ const Calculator = {
             additive: modifiers.movementSpeed.additive + modifiers.runSpeed.additive
         };
         
+        // Guarded is one temporary protection Heart, separate from maximum
+        // capacity and Advanced's editable base. One target can have one guard.
+        const hasTeamGuard = teamAbilities.some(ability =>
+            ability.id === 'soulvester_soul_shield' && ability.teamEffect?.guardedHearts === 1
+        );
+        const hasSoloGuard = toon.id === 'soulvester' && teamSize === 1
+            && conditionalStatsEnabled && conditionalStatSet?.id === 'soulvester_guarding';
         const finalStats = {
             walkSpeed: this._applyAllModifiers(baseStats.walkSpeed, walkSpeedModifiers),
             runSpeed: this._applyAllModifiers(baseStats.runSpeed, runSpeedModifiers),
@@ -295,7 +302,8 @@ const Calculator = {
                 this._applyAllModifiers(baseStats.skillCheckChance, modifiers.skillCheckChance, false)
             ),
             staminaRegen: this._applyAllModifiers(STAMINA_REGEN_BASE, modifiers.staminaRegen),
-            hearts: baseStats.hearts
+            hearts: baseStats.hearts,
+            guardedHearts: hasTeamGuard || hasSoloGuard ? 1 : 0
         };
 
         // Calculate percentage modifiers for display

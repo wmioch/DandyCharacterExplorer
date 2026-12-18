@@ -368,7 +368,9 @@ test('Soul Shield stages, reset and Soul Sword ownership', async ({ page }) => {
     await shield.click();
     await expect(finalCell(page, 'Walk Speed')).toHaveText('12.5');
     await expect(finalCell(page, 'Run Speed')).toHaveText('22.5');
+    await expect(page.locator('.guarded-heart')).toBeVisible();
     await defend.check();
+    await expect(page.locator('.guarded-heart')).toHaveCount(0);
     await expect(finalCell(page, 'Walk Speed')).toHaveText('17.5');
     await expect(finalCell(page, 'Run Speed')).toHaveText('27.5');
     await shield.click();
@@ -457,4 +459,16 @@ test('Team hold with native Chromium touch input adds only one teammate', async 
     await expect(page.locator('[data-toon-id="boxten"]')).toHaveClass(/selected/);
     await tile.tap();
     await expect(tile).toHaveClass(/mixed-selected/);
+});
+
+test('Soul Shield team guard is temporary, non-stacking and clears with team', async ({ page }) => {
+    const knight = page.locator('[data-toon-id="soulvester"]');
+    await knight.dispatchEvent('contextmenu');
+    await knight.dispatchEvent('contextmenu');
+    const guards = page.locator('#team-abilities input[value="soulvester_soul_shield"]');
+    await guards.first().check();
+    await guards.last().check();
+    await expect(page.locator('.stat-hearts')).toHaveText('♥♥♥ + ♥');
+    await page.locator('.clear-team-btn').click();
+    await expect(page.locator('.stat-hearts')).toHaveText('♥♥♥');
 });
