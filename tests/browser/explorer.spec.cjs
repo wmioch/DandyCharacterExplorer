@@ -472,3 +472,31 @@ test('Soul Shield team guard is temporary, non-stacking and clears with team', a
     await page.locator('.clear-team-btn').click();
     await expect(page.locator('.stat-hearts')).toHaveText('♥♥♥');
 });
+
+test('Guarded Health stays on one line and team effects remain fully visible', async ({ page, isMobile }) => {
+    const knight = page.locator('[data-toon-id="soulvester"]');
+    await knight.click();
+    await page.locator('[data-trinket-id="soul_sword"]').click();
+    await page.locator('#ability-toggle-soulvester_soul_shield').click();
+    await expect(page.locator('.stat-hearts')).toHaveText('♥♥♥♥ + ♥');
+    for (const id of ['soulvester', 'shelly', 'bobette']) {
+        await page.locator('[data-toon-id="' + id + '"]').dispatchEvent('contextmenu');
+    }
+    await page.locator('#team-abilities input[value="soulvester_soul_shield"]').check();
+    await expect(page.locator('.guarded-heart')).toBeVisible();
+    const labels = page.locator('#team-abilities .ability-name, #team-abilities .ability-effect');
+    await expect(labels).toHaveCount(6);
+    for (const width of isMobile ? [320, 360, 390] : [1280, 1366]) {
+        await page.setViewportSize({ width, height: 840 });
+        const lines = await page.locator('.stat-hearts').evaluate(cell => {
+            const range = document.createRange();
+            range.selectNodeContents(cell);
+            return Array.from(range.getClientRects(), r => Math.round(r.y + r.height / 2));
+        });
+        expect(Math.max(...lines) - Math.min(...lines), 'Heart alignment at ' + width).toBeLessThan(3);
+        const clipped = await page.locator('.column-two, .stat-hearts, #team-abilities, #team-abilities label, #team-abilities label span')
+            .evaluateAll(nodes => nodes.filter(el => el.scrollWidth > el.clientWidth + 1 ||
+                (el.matches('label, span') && el.scrollHeight > el.clientHeight + 1)).map(el => el.className));
+        expect(clipped, 'Content fit at ' + width).toEqual([]);
+    }
+});

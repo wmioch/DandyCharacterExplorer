@@ -198,10 +198,30 @@
     background-color: rgba(147, 51, 234, 0.28);
 }
 
+/* Keep the final column inside the panel on narrow screens. */
+@media (max-width: 380px) {
+    .stats-display-compact .stats-table th,
+    .stats-display-compact .stats-table td {
+        padding-inline: 2px;
+    }
+    .stats-display-compact .stat-stars { letter-spacing: normal; }
+}
+
+@media (max-width: 345px) {
+    .stats-display-compact .stats-table th {
+        font-size: .8rem;
+        letter-spacing: normal;
+    }
+    .stats-display-compact .stat-final { font-size: .875rem; }
+    .stats-display-compact .stat-name { font-size: .8rem; }
+}
+
 /* Hearts display in stats table */
 .stat-hearts {
     color: white;
-    font-size: 1rem;
+    white-space: nowrap;
+    letter-spacing: normal;
+    font-size: .95rem;
     line-height: 1;
 }
 
