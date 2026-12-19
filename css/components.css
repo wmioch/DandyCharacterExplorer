@@ -1233,3 +1233,18 @@ fieldset.machine-stats-slider-section > select {
 .scenario-note label { display: block; margin-bottom: 6px; cursor: pointer; }
 #group-results { flex: none; }
 #group-results p { margin: 3px 0; }
+
+.floor-effects { margin-top: var(--spacing-md); }
+.floor-effects .filter-dropdown { width: 100%; min-width: 0; }
+.floor-effects label { padding-block: 3px; }
+.floor-effects input { vertical-align: middle; }
+.floor-effects button {
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font: inherit;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+.floor-effects button:hover { background: var(--bg-hover); }

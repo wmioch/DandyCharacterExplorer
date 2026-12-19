@@ -1,5 +1,11 @@
 ## 2026-12-18 - Christmas pickup and speed notes
 
+## 2026-12-20 – Floor effects
+
+- In Cards & Debuffs, select [Iced Over](https://dandys-world-robloxhorror.fandom.com/wiki/Iced_Over?oldid=291925), a single [Present role](https://dandys-world-robloxhorror.fandom.com/wiki/Multipliers?oldid=291745) or a [nearby Spectator](https://dandys-world-robloxhorror.fandom.com/wiki/Spectate_Mode?oldid=291997). These manual snapshots use the Explorer’s usual multiplicative modifiers. Clear floor effects preserves cards and debuffs.
+- [Bobette](https://dandys-world-robloxhorror.fandom.com/wiki/Changelog/2026?oldid=292170) can move inside her box. The exact boxed movement speed remains outside the calculation.
+
+
 - [Ornament pickups](https://dandys-world-robloxhorror.fandom.com/wiki/Ornaments?oldid=290936) give 5 in Gardenview and 3 in The Labs before bonuses.
 - The Twisted Bobette comparison covers the regular variant only. The [experimental profile](https://dandys-world-robloxhorror.fandom.com/wiki/Twisted_Bobette/HM-001-EX-01?oldid=291202) withdrew its speed values.
 

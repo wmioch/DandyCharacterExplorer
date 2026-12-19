@@ -500,3 +500,26 @@ test('Guarded Health stays on one line and team effects remain fully visible', a
         expect(clipped, 'Content fit at ' + width).toEqual([]);
     }
 });
+
+test('Floor effects update the build, switch Present roles and clear independently', async ({ page }) => {
+    await page.locator('[data-tab="cards-debuffs"]').click();
+    const walk = finalCell(page, 'Walk Speed');
+    const run = finalCell(page, 'Run Speed');
+    const regen = finalCell(page, 'Stamina Regeneration');
+    await page.locator('#spectator-nearby').press('Space');
+    await expect(regen).toHaveText('2.5/s');
+    await page.locator('#present-role').selectOption('sender');
+    await expect(walk).toHaveText('16.2');
+    await page.locator('#present-role').selectOption('receiver');
+    await expect(walk).toHaveText('17.25');
+    await expect(run).toHaveText('28.75');
+    await page.locator('#iced-over').check();
+    await expect(walk).toHaveText('21.56');
+    await page.locator('#present-role').selectOption('');
+    await expect(walk).toHaveText('18.75');
+    await page.locator('[data-card="wellPaced"]').click();
+    await page.locator('#clear-floor-effects').click();
+    await expect(walk).toHaveText('15.0');
+    await expect(regen).toHaveText('2.4/s');
+    await expect(page.locator('[data-card="wellPaced"]')).toHaveClass(/selected/);
+});

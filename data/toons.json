@@ -161,7 +161,7 @@
       "ability": {
         "id": "bobette_precious_packaging",
         "name": "Precious Packaging",
-        "description": "(Active) Bobette becomes invincible inside a gift box for up to 8 seconds. Movement while boxed is not modeled.",
+        "description": "(Active) Bobette can waddle while invincible inside her gift box for up to 8 seconds. Use again to emerge early. Boxed speed is not simulated.",
         "effectType": "defense",
         "targetStat": "invincibility",
         "value": 8.0,

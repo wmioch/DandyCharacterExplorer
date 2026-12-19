@@ -19,6 +19,7 @@ const App = {
         customBuffIds: [], // Session-only selections from local custom definitions.
         extractingFromMachine: false, // Manual Star Pillow scenario.
         nearbyTwisteds: 0,
+        floorEffects: {},
         missingTeamHearts: 0,
         heldItemCount: 0, // Manual inventory snapshot, independent of consumed Item buffs.
         selectedConditionalStat: null,
@@ -302,6 +303,19 @@ const App = {
                 this.updateDisplay();
             });
         }
+        const ice = document.getElementById('iced-over');
+        const spectator = document.getElementById('spectator-nearby');
+        const present = document.getElementById('present-role');
+        const applyFloorEffects = () => {
+            this.state.floorEffects = { icedOver: ice.checked, spectator: spectator.checked, present: present.value };
+            this.updateDisplay();
+        };
+        [ice, spectator, present].forEach(control => control.addEventListener('change', applyFloorEffects));
+        document.getElementById('clear-floor-effects').addEventListener('click', () => {
+            ice.checked = spectator.checked = false;
+            present.value = '';
+            applyFloorEffects();
+        });
         document.getElementById('crumby').addEventListener('change', event => {
             this.state.debuffs.crumby = event.target.checked;
             this.updateDisplay();
@@ -1537,6 +1551,7 @@ const App = {
                 debuffs: this.state.debuffs,
                 customStats: this.state.customStats,
                 cards: this.state.cards,
+                floorEffects: this.state.floorEffects,
                 paintBucketBoost: this.state.paintBucketBoost
             }
         );

@@ -44,7 +44,7 @@
     
     <!-- Stylesheets -->
     <link rel="stylesheet" href="css/main.css?v=20261219.2">
-    <link rel="stylesheet" href="css/components.css?v=20261219.2">
+    <link rel="stylesheet" href="css/components.css?v=20261220.1">
     <link rel="stylesheet" href="css/responsive.css">
     
     <!-- Structured Data (Schema.org - Rich Snippets) -->
@@ -392,6 +392,19 @@
                         <h3 class="section-heading">Cards</h3>
                         <p class="machine-stats-help">Select cards already chosen during your run. Each card applies once. Select TIME’S UP only after completing Dyle’s floor and earning its stamina reward. This card is unavailable in The Labs.</p>
                         <div class="scenario-icon-grid" id="card-icons"></div>
+                        <section class="scenario-note floor-effects" aria-labelledby="floor-effects-title">
+                            <h3 id="floor-effects-title" class="section-heading">Floor effects</h3>
+                            <label><input type="checkbox" id="iced-over"> Iced Over · +25% movement speed</label>
+                            <label><input type="checkbox" id="spectator-nearby"> Nearby Spectator · +5% stamina regeneration, once</label>
+                            <label for="present-role">Present boost · 10 seconds</label>
+                            <select id="present-role" class="filter-dropdown">
+                                <option value="">No Present boost</option>
+                                <option value="sender">Sender · +8% movement speed</option>
+                                <option value="receiver">Receiver · +15% movement speed</option>
+                            </select>
+                            <p class="machine-stats-help">Choose one active Present boost. Timers, overlapping roles, slipping and turns are not simulated. Twisted speeds stay unchanged.</p>
+                            <button type="button" id="clear-floor-effects">Clear floor effects</button>
+                        </section>
                     </div>
 
                     <div id="tab-twisted-group" class="tab-content">
@@ -727,11 +740,11 @@
     </div>
 
     <!-- Scripts -->
-    <script src="js/data-loader.js?v=20261219.1"></script>
+    <script src="js/data-loader.js?v=20261220.1"></script>
     <script src="js/custom-content.js?v=20261118.2"></script>
-    <script src="js/calculator.js?v=20261219.1"></script>
+    <script src="js/calculator.js?v=20261220.1"></script>
     <script src="js/ui.js?v=20261219.1"></script>
-    <script src="js/app.js?v=20261219.1"></script>
+    <script src="js/app.js?v=20261220.1"></script>
     <script src="js/feedback-config.js?v=20260413"></script>
     <script src="js/feedback.js?v=20261118"></script>
     <script>

@@ -102,6 +102,13 @@ const Calculator = {
         // Apply player toon abilities
         this._applyPlayerAbilities(toon, modifiers, teamSize, machineCompletionCount, scenario?.abilityStacks);
 
+        // These snapshots change player movement and regeneration only.
+        const floor = scenario?.floorEffects;
+        if (floor?.icedOver) modifiers.movementSpeed.multiplicative.push({ value: 0.25, cap: null });
+        if (floor?.spectator) modifiers.staminaRegen.multiplicative.push({ value: 0.05, cap: null });
+        const present = floor?.present === 'sender' ? 0.08 : floor?.present === 'receiver' ? 0.15 : 0;
+        if (present) modifiers.movementSpeed.multiplicative.push({ value: present, cap: null });
+
         // One selected level represents the currently applied status, not its source count.
         if (toon.id === 'waxwell' && !this._isAbilityEnabled(toon.ability)) {
             modifiers.staminaRegen.multiplicative.push({ value: -0.5, cap: null });
@@ -1059,6 +1066,7 @@ const Calculator = {
             debuffs: { ...state.debuffs },
             customStats: { ...state.customStats },
             cards: { ...state.cards },
+            floorEffects: { ...state.floorEffects },
             abilityStacks: { ...state.abilityStacks },
             paintBucketBoost: Boolean(state.paintBucketBoost)
         };
@@ -1088,7 +1096,7 @@ const Calculator = {
             state.teamSize || 1,
             Number.isFinite(Number(state.machineCompletionCount)) ? Number(state.machineCompletionCount) : 1,
             (state.floorParity || state.paintBucketBoost || state.extractingFromMachine
-                || state.debuffs?.crumby || state.nearbyTwisteds || state.missingTeamHearts) ? {
+                || state.floorEffects || state.debuffs?.crumby || state.nearbyTwisteds || state.missingTeamHearts) ? {
                 nearbyTwisteds: state.nearbyTwisteds,
                 missingTeamHearts: state.missingTeamHearts,
                 floorParity: state.floorParity,
@@ -1099,6 +1107,7 @@ const Calculator = {
                 debuffs: state.debuffs,
                 customStats: state.customStats,
                 cards: state.cards,
+                floorEffects: state.floorEffects,
                 paintBucketBoost: state.paintBucketBoost
             } : null
         );
