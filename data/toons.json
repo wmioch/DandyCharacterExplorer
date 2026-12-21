@@ -2,6 +2,7 @@
   "toons": [
     {
       "id": "astro",
+      "trinketBuild": "balanced",
       "name": "Astro",
       "image_name": "astro-rework.webp",
       "description": "Astro the Moon is a sleepy Toon who loves to take naps. Despite being tired, he's very observant and loves to help his friends. He teaches children the importance of rest and taking care of yourself.",
@@ -57,6 +58,7 @@
     },
     {
       "id": "bassie",
+      "trinketBuild": "walk",
       "name": "Bassie",
       "description": "Bassie is an Easter basket Toon who can share items with teammates and carry an extra item in her basket.",
       "baseStats": {
@@ -103,6 +105,7 @@
     },
     {
       "id": "blot",
+      "trinketBuild": "walk",
       "name": "Blot",
       "description": "Blot is an ink blob Toon who can place decoys to distract Twisteds. He's strategic and clever!",
       "baseStats": {
@@ -138,6 +141,7 @@
     },
     {
       "id": "bobette",
+      "trinketBuild": "checks",
       "name": "Bobette",
       "description": "Bobette is a gift box Toon who can become invincible and provides faster stamina regeneration to nearby teammates.",
       "baseStats": {
@@ -189,6 +193,7 @@
     },
     {
       "id": "boxten",
+      "trinketBuild": "balanced",
       "name": "Boxten",
       "description": "Boxten is a somewhat shy Toon. He is most comfortable around those he knows. He may not always know what to say, but he always tries to put a smile on a friend's face.",
       "baseStats": {
@@ -229,6 +234,7 @@
     },
     {
       "id": "brightney",
+      "trinketBuild": "balanced",
       "name": "Brightney",
       "description": "Brightney is a lamp Toon who can light up dark areas. She's bright and helpful, always ready to shine a light on the situation!",
       "baseStats": {
@@ -264,6 +270,7 @@
     },
     {
       "id": "brusha",
+      "trinketBuild": "checks",
       "name": "Brusha",
       "description": "Brusha is an artistic Toon who loves to paint and inspire creativity in others. She encourages children to express themselves through art.",
       "baseStats": {
@@ -310,6 +317,7 @@
     },
     {
       "id": "coal",
+      "trinketBuild": "walk",
       "name": "Coal",
       "description": "Coal is a rock dog who leaves a trail of snow to break a chase.",
       "baseStats": {
@@ -345,6 +353,7 @@
     },
     {
       "id": "cocoa",
+      "trinketBuild": "walk",
       "name": "Cocoa",
       "description": "Cocoa is a chocolate bunny Toon who can place bonbon candies that boost extraction and movement speed.",
       "baseStats": {
@@ -380,6 +389,7 @@
     },
     {
       "id": "connie",
+      "trinketBuild": "run",
       "name": "Connie",
       "description": "Connie is a ghost Toon who can turn invisible. She's mysterious and sneaky, teaching children about courage and facing fears.",
       "baseStats": {
@@ -415,6 +425,7 @@
     },
     {
       "id": "cosmo",
+      "trinketBuild": "window",
       "name": "Cosmo",
       "description": "Cosmo is a kind and caring Toon who loves to help others. He has a big heart and is always willing to lend a helping hand.",
       "baseStats": {
@@ -450,6 +461,7 @@
     },
     {
       "id": "eclipse",
+      "trinketBuild": "walk",
       "name": "Eclipse",
       "description": "Eclipse is a wolf Toon who transforms into a werewolf during blackouts, gaining increased stamina and movement speed.",
       "baseStats": {
@@ -490,6 +502,7 @@
     },
     {
       "id": "eggson",
+      "trinketBuild": "balanced",
       "name": "Eggson",
       "description": "Eggson is an egg Toon who gives a 20% completion boost to the first extraction on each machine.",
       "baseStats": {
@@ -529,6 +542,7 @@
     },
     {
       "id": "finn",
+      "trinketBuild": "checks",
       "name": "Finn",
       "description": "Finn is a fishbowl Toon who gets speed boosts when machines are completed. He's enthusiastic and motivated by progress!",
       "baseStats": {
@@ -571,6 +585,7 @@
     },
     {
       "id": "flutter",
+      "trinketBuild": "walk",
       "name": "Flutter",
       "description": "Flutter is a butterfly Toon who can dash forward quickly. She's graceful and agile, floating through the air!",
       "baseStats": {
@@ -616,6 +631,7 @@
     },
     {
       "id": "flyte",
+      "trinketBuild": "walk",
       "name": "Flyte",
       "description": "Flyte is a butterfly Toon who can place gusts that boost movement speed for teammates.",
       "baseStats": {
@@ -660,6 +676,7 @@
     },
     {
       "id": "gigi",
+      "trinketBuild": "checks",
       "name": "Gigi",
       "description": "Gigi is a gacha machine Toon who can grant herself random items. She's lucky and fun, always ready for a surprise!",
       "baseStats": {
@@ -695,6 +712,7 @@
     },
     {
       "id": "ginger",
+      "trinketBuild": "run",
       "name": "Ginger",
       "description": "Ginger is a gingerbread Toon who can spend Tapes to fully heal nearby teammates.",
       "baseStats": {
@@ -730,6 +748,7 @@
     },
     {
       "id": "glisten",
+      "trinketBuild": "balanced",
       "name": "Glisten",
       "description": "Glisten is a mirror Toon who can teleport through mirrors to reach teammates. He's flashy and loves attention!",
       "baseStats": {
@@ -765,6 +784,7 @@
     },
     {
       "id": "goob",
+      "trinketBuild": "walk",
       "name": "Goob",
       "description": "Goob is a craft Toon with long arms who can pull teammates towards him. He's friendly and loves to give hugs!",
       "baseStats": {
@@ -800,6 +820,7 @@
     },
     {
       "id": "gourdy",
+      "trinketBuild": "checks",
       "name": "Gourdy",
       "description": "Gourdy is a pumpkin Toon who gives random buffs to teammates and speed boosts at key moments.",
       "baseStats": {
@@ -855,6 +876,7 @@
     },
     {
       "id": "looey",
+      "trinketBuild": "walk",
       "name": "Looey",
       "description": "Looey is a balloon Toon who gets faster and more agile as he loses air (hearts). He teaches children about resilience and adapting to challenges.",
       "baseStats": {
@@ -913,6 +935,7 @@
     },
     {
       "id": "pebble",
+      "trinketBuild": "walk",
       "name": "Pebble",
       "description": "Pebble is a dog Toon who can bark to alert Twisteds and sniff out items. He's loyal, energetic, and loves to help his friends!",
       "baseStats": {
@@ -959,6 +982,7 @@
     },
     {
       "id": "poppy",
+      "trinketBuild": "run",
       "name": "Poppy",
       "description": "Poppy is one fun friend! This excitable Toon loves to share what's on her mind! Poppy shows children it's okay to be unique and not to be afraid to share your interests with others!",
       "baseStats": {
@@ -999,6 +1023,7 @@
     },
     {
       "id": "razzle_dazzle",
+      "trinketBuild": "run",
       "name": "Razzle & Dazzle",
       "description": "Razzle & Dazzle are comedy and tragedy mask Toons who alternate between movement and extraction buffs based on floor number.",
       "baseStats": {
@@ -1055,6 +1080,7 @@
     },
     {
       "id": "ribecca",
+      "trinketBuild": "balanced",
       "name": "Ribecca",
       "description": "Ribecca is a skeleton Toon who resists most applied debuffs.",
       "baseStats": {
@@ -1090,6 +1116,7 @@
     },
     {
       "id": "rodger",
+      "trinketBuild": "run",
       "name": "Rodger",
       "description": "Rodger is a detective magnifying glass Toon who excels at research and investigation. He's analytical and observant, always searching for clues.",
       "baseStats": {
@@ -1125,6 +1152,7 @@
     },
     {
       "id": "rudie",
+      "trinketBuild": "run",
       "name": "Rudie",
       "description": "Rudie is a reindeer Toon who can charge forward with his antlers for a quick speed boost.",
       "baseStats": {
@@ -1170,6 +1198,7 @@
     },
     {
       "id": "scraps",
+      "trinketBuild": "run",
       "name": "Scraps",
       "description": "Scraps is a craft Toon who can pull herself towards teammates or machines using her grapple. She's agile and loves adventure!",
       "baseStats": {
@@ -1205,6 +1234,7 @@
     },
     {
       "id": "shelly",
+      "trinketBuild": "checks",
       "name": "Shelly",
       "description": "Shelly is a fossil Toon who excels at skill checks and can boost others' extraction speed. She's intelligent and loves to teach!",
       "baseStats": {
@@ -1262,6 +1292,7 @@
     },
     {
       "id": "shrimpo",
+      "trinketBuild": "run",
       "name": "Shrimpo",
       "description": "Shrimpo is a mean Toon who hates everyone and everything. He is rude and aggressive, making him the least popular Toon in Dandy's World.",
       "baseStats": {
@@ -1297,6 +1328,7 @@
     },
     {
       "id": "squirm",
+      "trinketBuild": "balanced",
       "name": "Squirm",
       "description": "Squirm is a caterpillar-like Toon who can eat books to dramatically boost his extraction speed. He's most effective when working near bookshelves, where his ability cooldown recovers twice as fast.",
       "baseStats": {
@@ -1337,6 +1369,7 @@
     },
     {
       "id": "soulvester",
+      "trinketBuild": "run",
       "name": "Soulvester",
       "description": "Soulvester is a ghostly knight Toon who can guard an ally with Soul Shield.",
       "baseStats": {
@@ -1397,6 +1430,7 @@
     },
     {
       "id": "sprout",
+      "trinketBuild": "walk",
       "name": "Sprout",
       "description": "Sprout is a strawberry Toon who can heal teammates and see everyone's health status. He's caring and protective, always watching over his friends!",
       "baseStats": {
@@ -1443,6 +1477,7 @@
     },
     {
       "id": "teagan",
+      "trinketBuild": "run",
       "name": "Teagan",
       "description": "Teagan is a teacup Toon who can heal herself using tapes. She's resourceful and teaches children about self-care and independence.",
       "baseStats": {
@@ -1478,6 +1513,7 @@
     },
     {
       "id": "tisha",
+      "trinketBuild": "checks",
       "name": "Tisha",
       "description": "Tisha is a tissuebox Toon who loves to clean and organize. She's very fast and efficient, always keeping things tidy!",
       "baseStats": {
@@ -1517,6 +1553,7 @@
     },
     {
       "id": "toodles",
+      "trinketBuild": "balanced",
       "name": "Toodles",
       "description": "Toodles is an 8-ball Toon who can get random stat boosts. She's lucky and unpredictable, teaching children about taking chances!",
       "baseStats": {
@@ -1552,6 +1589,7 @@
     },
     {
       "id": "vee",
+      "trinketBuild": "checks",
       "name": "Vee",
       "description": "Vee is a game show host who loves entertainment and putting on a good show. She's confident, charismatic, and always ready to help her contestants succeed.",
       "baseStats": {
@@ -1598,6 +1636,7 @@
     },
     {
       "id": "yatta",
+      "trinketBuild": "walk",
       "name": "Yatta",
       "description": "Yatta is a pi\u00f1ata Toon who drops candy items to help her team. She's festive and fun, bringing joy wherever she goes!",
       "baseStats": {
@@ -1633,6 +1672,7 @@
     },
     {
       "id": "dandy",
+      "trinketBuild": "checks",
       "name": "Dandy",
       "description": "Developer-only Toon and Gardenview shopkeeper. Has 99 health internally; the game shows only three hearts.",
       "developerOnly": true,
@@ -1670,6 +1710,7 @@
     },
     {
       "id": "dyle",
+      "trinketBuild": "walk",
       "name": "Dyle",
       "description": "Developer-only Toon and Gardenview train master. Has 99 health internally; the game shows only three hearts.",
       "developerOnly": true,
@@ -1707,6 +1748,7 @@
     },
     {
       "id": "waxwell",
+      "trinketBuild": "checks",
       "name": "Waxwell",
       "image_name": "waxwell.webp",
       "description": "A candle Toon whose permanent Tired II halves stamina regeneration. Ignite temporarily removes that fatigue and leaves a supportive trail for teammates.",

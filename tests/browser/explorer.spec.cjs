@@ -523,3 +523,36 @@ test('Floor effects update the build, switch Present roles and clear independent
     await expect(regen).toHaveText('2.4/s');
     await expect(page.locator('[data-card="wellPaced"]')).toHaveClass(/selected/);
 });
+
+test('Trinket picks follow the player without changing equipment', async ({ page }) => {
+    const filter = page.locator('#trinket-filter-select');
+    const panel = page.locator('#trinket-picks');
+    const visible = page.locator('#trinket-list .trinket-grid-item:visible');
+    await expect(panel).toBeHidden();
+    await filter.selectOption('recommended');
+    await expect(panel).toContainText('Suggested pair for Boxten');
+    await page.locator('[data-trinket-id="pink_bow"]').click();
+    await page.locator('[data-toon-id="shelly"]').click();
+    await expect(panel).toContainText('Magnifying Glass + Participation Award');
+    await expect(visible).toHaveCount(2);
+    await filter.selectOption('all');
+    await expect(panel).toBeHidden();
+    await expect(page.locator('[data-trinket-id="pink_bow"]')).toHaveClass(/selected/);
+    await filter.selectOption('recommended');
+    const failures = await page.evaluate(() => {
+        const issues = [];
+        for (const toon of DataLoader.getAllToons()) {
+            App.handleToonChange(toon.id);
+            const panel = document.querySelector('#trinket-picks');
+            const tiles = [...document.querySelectorAll('#trinket-list .trinket-grid-item')]
+                .filter(tile => tile.offsetWidth);
+            if (panel.hidden || panel.scrollWidth > panel.clientWidth ||
+                !panel.textContent.includes(toon.name) || tiles.length !== 2 ||
+                tiles.some(tile => !panel.textContent.includes(DataLoader.getTrinket(tile.dataset.trinketId).name))) {
+                issues.push(toon.id);
+            }
+        }
+        return issues;
+    });
+    expect(failures).toEqual([]);
+});

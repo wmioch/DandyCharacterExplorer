@@ -589,6 +589,7 @@ const App = {
         
         // Update selected toon in grid
         UI.updateSelectedToonInGrid(toonId);
+        this.handleTrinketFilter(document.getElementById('trinket-filter-select').value);
         
         // Reset conditional stat selection
         this.state.selectedConditionalStat = null;
@@ -830,6 +831,30 @@ const App = {
      * Handle trinket filter change
      */
     handleTrinketFilter(category) {
+        const toon = this.state.selectedToon;
+        const builds = {
+            walk: ['dog_plush', 'speedy_shoes', 'Walk faster to save stamina for sprints.'],
+            run: ['pink_bow', 'speedy_shoes', 'Boost running speed to escape a chase.'],
+            checks: ['magnifying_glass', 'participation_award', 'Get more frequent, stronger Skill Checks at the cost of a smaller window.'],
+            balanced: ['pink_bow', 'magnifying_glass', 'Run faster and gain more from Skill Checks with a smaller window.'],
+            window: ['thinking_cap', 'pink_bow', 'Widen the Skill Check window and run faster.']
+        };
+        const build = builds[toon?.trinketBuild];
+        const picks = build ? build.slice(0, 2).map(id => DataLoader.getTrinket(id)) : [];
+        const filter = document.getElementById('trinket-filter-select');
+        const unavailable = picks.length !== 2 || picks.some(item => !item || item.hidden);
+        filter.querySelector('[value="recommended"]').disabled = unavailable;
+        if (unavailable && category === 'recommended') {
+            category = filter.value = 'all';
+        }
+        const recommended = category === 'recommended';
+        document.getElementById('trinket-picks').hidden = !recommended;
+        if (recommended) {
+            const label = toon.developerOnly ? 'Explorer example' : 'Suggested pair';
+            document.getElementById('pick-heading').textContent = label + ' for ' + toon.name;
+            document.getElementById('pick-pair').textContent = picks.map(item => item.name).join(' + ');
+            document.getElementById('pick-reason').textContent = build[2];
+        }
         const trinkets = document.querySelectorAll('.trinket-grid-item');
         const mergedMachineCategories = new Set(['extractionSpeed', 'skillCheckAmount']);
 
@@ -838,7 +863,8 @@ const App = {
             const showMergedMachineCategory = category === 'machineStats'
                 && trinketCategories.some(trinketCategory => mergedMachineCategories.has(trinketCategory));
 
-            if (category === 'all' || showMergedMachineCategory || trinketCategories.includes(category)) {
+            if (recommended ? picks.some(item => item.id === trinket.dataset.trinketId)
+                : category === 'all' || showMergedMachineCategory || trinketCategories.includes(category)) {
                 trinket.style.display = 'block';
             } else {
                 trinket.style.display = 'none';

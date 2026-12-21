@@ -147,3 +147,9 @@ Sources checked September27: [Eclipse revision263654](https://dandys-world-roblo
 2. Select Poppy, add two Astros to the team, and check Nap Time under Team Abilities. The single checkbox represents one received pulse. Regeneration rises from 2.4/s to 3.6/s, while maximum Stamina stays at 150.
 3. Uncheck Nap Time or clear the team. Regeneration returns to 2.4/s. The checkbox models the ten-second buff while active. Current Stamina, range, and pillow pickups are explained in the ability text.
 4. In Twisted Speed, inspect Twisted Astro's standard-chase tooltip and Twisted Dandy's Labs cover-limit tooltip.
+
+### Recommended trinkets
+
+Choose **Recommended** in the trinket filter. Select another player Toon to refresh the pair and its trade-off. Equip either tile normally. Switch to **All Trinkets** to see the whole collection again. Filtering never changes equipment.
+
+These are starter builds drawn from the strategy sections of the [Toon entries](https://dandys-world-robloxhorror.fandom.com/wiki/Toons) and the supported [trinket effects](https://dandys-world-robloxhorror.fandom.com/wiki/Trinkets). Dandy and Dyle have illustrative Explorer builds. Custom Toons have no preset. The suggestions stay fixed when you change team, items or custom stats.

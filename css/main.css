@@ -1315,3 +1315,21 @@ button.item-grid-item:focus-visible {
     font-size: 0.75rem;
     font-weight: 700;
 }
+
+#trinket-picks:not([hidden]) {
+    display: grid;
+    flex: none;
+    gap: 0.25rem;
+    padding: 0.6rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+#pick-heading, #pick-reason {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}

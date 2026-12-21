@@ -43,7 +43,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/main.css?v=20261219.2">
+    <link rel="stylesheet" href="css/main.css?v=20261222.1">
     <link rel="stylesheet" href="css/components.css?v=20261220.1">
     <link rel="stylesheet" href="css/responsive.css">
     
@@ -102,12 +102,18 @@
                         <label for="trinket-filter-select">Filter:</label>
                         <select id="trinket-filter-select" class="filter-dropdown">
                             <option value="all">All Trinkets</option>
+                            <option value="recommended">Recommended</option>
                             <option value="movementSpeed">Movement Speed</option>
                             <option value="stealth">Stealth</option>
                             <option value="machineStats">Extraction + Skill Check</option>
                             <option value="stamina">Stamina</option>
                             <option value="other">Other</option>
                         </select>
+                    </div>
+                    <div id="trinket-picks" aria-live="polite" hidden>
+                        <strong id="pick-heading"></strong>
+                        <span id="pick-pair"></span>
+                        <span id="pick-reason"></span>
                     </div>
                     <div id="trinket-list" class="trinket-list">
                         <!-- Dynamically populated with images -->
@@ -740,11 +746,11 @@
     </div>
 
     <!-- Scripts -->
-    <script src="js/data-loader.js?v=20261220.1"></script>
+    <script src="js/data-loader.js?v=20261222.1"></script>
     <script src="js/custom-content.js?v=20261118.2"></script>
     <script src="js/calculator.js?v=20261220.1"></script>
     <script src="js/ui.js?v=20261219.1"></script>
-    <script src="js/app.js?v=20261220.1"></script>
+    <script src="js/app.js?v=20261222.1"></script>
     <script src="js/feedback-config.js?v=20260413"></script>
     <script src="js/feedback.js?v=20261118"></script>
     <script>
