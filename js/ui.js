@@ -944,6 +944,8 @@ const UI = {
         headers[2].textContent = suppression ? 'Panic + Sup' : 'Panic';
         headers[3].hidden = suppression;
         headers[4].hidden = !openingStats;
+        tbody.closest('table').style.setProperty('--chase-columns', headers.length - 1
+            - Number(headers[3].hidden) - Number(headers[4].hidden));
         
         // Use provided array if already sorted, otherwise sort by Normal Run speed
         const sortedTwisteds = preSorted ? twisteds : [...twisteds].sort((a, b) => {

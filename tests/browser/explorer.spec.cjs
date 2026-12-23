@@ -588,3 +588,17 @@ test('Chase adjustment follows sorting, groups, non-chasers and reset', async ({
     await page.locator('[data-tab="twisted-speed"]').click();
     await expect(astro.first()).toHaveText('19.0');
 });
+
+test('Stacked chase columns fit alongside long names on small screens', async ({ page }) => {
+    await page.locator('[data-trinket-id="alarm"]').click();
+    await page.locator('[data-trinket-id="pull_toy"]').click();
+    await page.locator('#chase-percent').fill('9');
+    await page.locator('#sort-name').click();
+    const wrapper = page.locator('.twisted-table-wrapper-compact');
+    for (const width of [320, 360, 390, 1366]) {
+        await page.setViewportSize({ width, height: 810 });
+        await expect(wrapper.locator('th.group-header:visible')).toHaveCount(4);
+        expect(await wrapper.evaluate(el => [el, ...el.querySelectorAll('th, td, .twisted-name-cell')]
+            .filter(cell => cell.scrollWidth > cell.clientWidth + 1).map(cell => cell.className))).toEqual([]);
+    }
+});
