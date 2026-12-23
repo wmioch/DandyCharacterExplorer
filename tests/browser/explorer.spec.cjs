@@ -594,8 +594,19 @@ test('Stacked chase columns fit alongside long names on small screens', async ({
     await page.locator('[data-trinket-id="pull_toy"]').click();
     await page.locator('#chase-percent').fill('9');
     await page.locator('#sort-name').click();
+    await page.evaluate(() => {
+        const profile = { walk: 10, run: 999.9 };
+        DataLoader.data.twisteds.push({
+            id: 'custom-limit', name: 'Twisted Custom Limit', custom: true,
+            speeds: { normal: profile, panic: profile, panicSuppressed: profile }
+        });
+    });
+    await page.locator('#chase-direction').selectOption('faster');
+    await page.locator('#chase-percent').fill('12');
     const wrapper = page.locator('.twisted-table-wrapper-compact');
-    for (const width of [320, 360, 390, 1366]) {
+    await expect(wrapper.locator('tr').filter({ hasText: 'Twisted Custom Limit' })
+        .locator('.speed-value')).toHaveText(Array(4).fill('1119.888'));
+    for (const width of [320, 360, 390, 460, 529, 531, 1366, 1440]) {
         await page.setViewportSize({ width, height: 810 });
         await expect(wrapper.locator('th.group-header:visible')).toHaveCount(4);
         expect(await wrapper.evaluate(el => [el, ...el.querySelectorAll('th, td, .twisted-name-cell')]

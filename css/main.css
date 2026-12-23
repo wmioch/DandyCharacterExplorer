@@ -1080,8 +1080,7 @@ button {
 
 .twisted-table-compact .twisted-name {
     font-size: 0.75rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    overflow-wrap: anywhere;
 }
 
 .twisted-image {
@@ -1365,7 +1364,7 @@ button.item-grid-item:focus-visible {
 
 /* Keep the name and all chase scenarios together in a narrow panel. */
 .twisted-table-wrapper-compact { container-type: inline-size; }
-@container (max-width: 400px) {
+@container (max-width: 480px) {
     .twisted-table-compact,
     .twisted-table-compact thead,
     .twisted-table-compact tbody { display: block; }
@@ -1394,5 +1393,13 @@ button.item-grid-item:focus-visible {
         white-space: normal;
         padding: 0.3rem 1px;
         align-content: center;
+    }
+}
+
+/* Four seven-digit custom results plus decimal points at 320px. */
+@container (max-width: 335px) {
+    .twisted-table-compact .speed-value {
+        font: bold 14px Arial, sans-serif;
+        font-variant-numeric: tabular-nums;
     }
 }
