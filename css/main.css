@@ -1333,3 +1333,32 @@ button.item-grid-item:focus-visible {
     color: var(--text-secondary);
     font-size: 0.85rem;
 }
+
+#chase-adjustment:not([hidden]) {
+    display: flex;
+    flex: none;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: var(--spacing-sm);
+    font-size: 0.85rem;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-sm);
+}
+
+#chase-adjustment input, #chase-adjustment select {
+    font: inherit;
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 0.3rem;
+}
+
+#chase-percent { width: 5rem; }
+#chase-percent[aria-invalid="true"] { border-color: var(--color-red); }
+#chase-help { flex-basis: 100%; color: var(--text-secondary); }
+
+@media (max-width: 480px) {
+    #chase-adjustment label { flex-basis: 100%; }
+}

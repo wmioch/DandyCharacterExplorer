@@ -556,3 +556,35 @@ test('Trinket picks follow the player without changing equipment', async ({ page
     });
     expect(failures).toEqual([]);
 });
+
+test('Chase adjustment follows sorting, groups, non-chasers and reset', async ({ page }) => {
+    const percent = page.locator('#chase-percent');
+    const direction = page.locator('#chase-direction');
+    const speeds = name => page.locator('.twisted-table-compact tbody tr').filter({ hasText: name }).locator('.speed-value');
+    const astro = speeds('Twisted Astro');
+    await percent.fill('9');
+    await expect(astro).toHaveText(['17.29', '20.748', '19.884']);
+    await page.locator('#sort-name').click();
+    await expect(astro.first()).toHaveText('17.29');
+    await percent.fill('25');
+    await expect(astro.first()).toHaveClass(/green/);
+    await direction.selectOption('faster');
+    await percent.fill('32.5');
+    await expect(astro.first()).toHaveText('25.175');
+    await expect(astro.first()).toHaveClass(/red/);
+    await expect(speeds('Twisted Squirm').first()).toHaveText('N/A');
+    await expect(finalCell(page, 'Walk Speed')).toHaveText('15.0');
+    await page.locator('[data-tab="twisted-group"]').click();
+    await page.getByLabel('Astro', { exact: true }).check();
+    const results = page.locator('#group-results');
+    await expect(results).toContainText('Astro at 25.175');
+    await percent.fill('101');
+    await expect(percent).toHaveAttribute('aria-invalid', 'true');
+    await expect(results).toContainText('Astro at 19');
+    await page.locator('#reset-chase').press('Enter');
+    await expect(percent).toHaveValue('0');
+    await expect(direction).toHaveValue('slower');
+    await expect(page.locator('#group-count')).toHaveText('1 selected');
+    await page.locator('[data-tab="twisted-speed"]').click();
+    await expect(astro.first()).toHaveText('19.0');
+});

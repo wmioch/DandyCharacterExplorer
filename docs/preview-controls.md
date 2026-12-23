@@ -153,3 +153,7 @@ Sources checked September27: [Eclipse revision263654](https://dandys-world-roblo
 Choose **Recommended** in the trinket filter. Select another player Toon to refresh the pair and its trade-off. Equip either tile normally. Switch to **All Trinkets** to see the whole collection again. Filtering never changes equipment.
 
 These are starter builds drawn from the strategy sections of the [Toon entries](https://dandys-world-robloxhorror.fandom.com/wiki/Toons) and the supported [trinket effects](https://dandys-world-robloxhorror.fandom.com/wiki/Trinkets). Dandy and Dyle have illustrative Explorer builds. Custom Toons have no preset. The suggestions stay fixed when you change team, items or custom stats.
+
+### Twisted chase speed
+
+In Twisted Speed or Twisted Group, enter the total percentage change and choose Slower or Faster. For example, 9% slower takes Astro from 19 to 17.29. Enter a decimal percentage such as 2.5 for 2.5%. The adjustment applies once to each chase profile, including custom Twisteds, Panic and suppressed Panic. It leaves patrol speeds, non-chasers and player stats alone. Card stacking and cornering are manual scenarios. Adjusted values display up to three decimals. Reset restores the original speeds and retains your group.

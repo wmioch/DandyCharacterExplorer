@@ -35,6 +35,7 @@ const App = {
         customStats: {},
         cards: { techSavvy: false, wellPaced: false, endurance: false, timesUp: false, suppression: false },
         sortBy: 'speed',
+        chasePercent: 0,
         sortDirection: 'desc'
     },
     currentStarFilters: {
@@ -101,6 +102,24 @@ const App = {
      */
     attachEventListeners() {
         const toonGrid = document.getElementById('toon-grid');
+        const percent = document.getElementById('chase-percent');
+        const direction = document.getElementById('chase-direction');
+        const adjustChase = () => {
+            const valid = percent.validity.valid && Number.isFinite(percent.valueAsNumber);
+            this.state.chasePercent = valid ? percent.valueAsNumber * (direction.value === 'slower' ? -1 : 1) : 0;
+            percent.setAttribute('aria-invalid', String(!valid));
+            document.getElementById('chase-help').textContent = valid
+                ? 'Enter a net change for all chasing Twisteds.'
+                : 'Enter 0 to 100. Original speeds shown.';
+            this.updateDisplay();
+        };
+        percent.addEventListener('input', adjustChase);
+        direction.addEventListener('change', adjustChase);
+        document.getElementById('reset-chase').addEventListener('click', () => {
+            percent.value = '0';
+            direction.value = 'slower';
+            adjustChase();
+        });
         document.getElementById('group-options').addEventListener('change', () => this.updateDisplay());
         document.getElementById('clear-group').addEventListener('click', () => {
             document.querySelectorAll('#group-options input').forEach(input => { input.checked = false; });
@@ -1507,7 +1526,7 @@ const App = {
         const hasPullToy = this.state.equippedTrinkets.some(entry => (entry.trinket || entry).id === 'pull_toy');
         const openingStats = hasPullToy ? this.getCalculatedStats(false, true) : null;
         if (stats) {
-            UI.updateTwistedTable(twisteds, stats.final.walkSpeed, stats.final.runSpeed, true, panicStats?.final, this.state.cards.suppression, openingStats?.final);
+            UI.updateTwistedTable(twisteds, stats.final.walkSpeed, stats.final.runSpeed, true, panicStats?.final, this.state.cards.suppression, openingStats?.final, this.state.chasePercent);
         } else {
             UI.updateTwistedTable(twisteds, 0, 0, true);
         }
@@ -1517,6 +1536,7 @@ const App = {
      * Handle tab switching
      */
     handleTabSwitch(tabId) {
+        document.getElementById('chase-adjustment').hidden = !['twisted-speed', 'twisted-group'].includes(tabId);
         // Remove active class from all tabs and content
         document.querySelectorAll('.tab-btn').forEach(btn => {
             btn.classList.remove('active');
@@ -1657,7 +1677,7 @@ const App = {
         UI.updateTeamToonSelection(this.state.teamToons, this.state.selectedToon ? this.state.selectedToon.id : null);
         
         if (stats) {
-            UI.updateTwistedGroup(stats.final, panicStats?.final, openingStats?.final, this.state.cards.suppression, hasAlarm);
+            UI.updateTwistedGroup(stats.final, panicStats?.final, openingStats?.final, this.state.cards.suppression, hasAlarm, this.state.chasePercent);
             // Update stats table (pass the selected toon for star ratings and conditional stat set)
             UI.updateStatsDisplay(stats, this.state.selectedToon, this.state.selectedConditionalStat, this.state.advancedMode, panicStats?.final, openingStats?.final);
             console.log('🔍 TOON STATS - Extraction Speed:', stats.final.extractionSpeed);
@@ -1711,7 +1731,7 @@ const App = {
                 }
             }
             
-            UI.updateTwistedTable(twisteds, stats.final.walkSpeed, stats.final.runSpeed, true, panicStats?.final, this.state.cards.suppression, openingStats?.final);
+            UI.updateTwistedTable(twisteds, stats.final.walkSpeed, stats.final.runSpeed, true, panicStats?.final, this.state.cards.suppression, openingStats?.final, this.state.chasePercent);
         }
 
         // Sync trinket UI selections after machine calculation so Stress Ball can show max stacks.

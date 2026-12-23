@@ -19,7 +19,13 @@ const UI = {
         document.querySelector('[data-item-id="valve"]')?.setAttribute('aria-pressed', String(valve));
     },
 
-    updateTwistedGroup(normal, panic = normal, opening, suppression, alarm) {
+    adjustedChase(speed, percent) {
+        if (!percent || !Number.isFinite(speed)) return speed;
+        // Remove floating point noise at equality without rounding to display precision.
+        return Number((speed * (100 + percent) / 100).toFixed(10));
+    },
+
+    updateTwistedGroup(normal, panic = normal, opening, suppression, alarm, percent = 0) {
         const options = document.getElementById('group-options');
         const roster = DataLoader.getAllTwisteds().filter(t => !t.noChase && t.speeds.normal.run > 0)
             .sort((a, b) => a.name.localeCompare(b.name));
@@ -44,8 +50,8 @@ const UI = {
         if (!group.length) return;
 
         const compare = (label, key, player) => {
-            const speed = Math.max(...group.map(t => t.speeds[key].run));
-            const leaders = group.filter(t => t.speeds[key].run === speed);
+            const speed = Math.max(...group.map(t => this.adjustedChase(t.speeds[key].run, percent)));
+            const leaders = group.filter(t => this.adjustedChase(t.speeds[key].run, percent) === speed);
             const names = leaders.map(t => t.name.replace(/^Twisted /, '')).join(', ');
             const rating = Calculator.compareTwistedSpeed(player.walkSpeed, player.runSpeed, speed);
             const verdict = { green: 'Walk keeps pace', yellow: 'Run to stay ahead', red: 'Cannot outrun' }[rating];
@@ -923,7 +929,13 @@ const UI = {
     /**
      * Update twisted comparison table with images
      */
-    updateTwistedTable(twisteds, playerWalkSpeed, playerRunSpeed, preSorted = false, panicStats = null, suppression = false, openingStats = null) {
+    updateTwistedTable(twisteds, playerWalkSpeed, playerRunSpeed, preSorted = false, panicStats = null, suppression = false, openingStats = null, percent = 0) {
+        const displaySpeed = value => percent ? String(Number(value.toFixed(3))) : value.toFixed(1);
+        const scenarioSpeeds = speeds => percent ? Object.fromEntries(
+            Object.entries(speeds).map(([key, profile]) => [key, {
+                ...profile, run: this.adjustedChase(profile.run, percent)
+            }])
+        ) : speeds;
         const panicWalk = panicStats?.walkSpeed ?? playerWalkSpeed;
         const panicRun = panicStats?.runSpeed ?? playerRunSpeed;
         const tbody = document.querySelector('.twisted-table-compact tbody');
@@ -966,9 +978,9 @@ const UI = {
             // Fast path: just update speed cell colors and values
             existingRows.forEach((row, index) => {
                 const twisted = sortedTwisteds[index];
-                const speeds = twisted.speeds;
+                const speeds = scenarioSpeeds(twisted.speeds);
                 const speedProfileNote = twisted.notes || '';
-                const stationary = twisted.noChase === true || Object.values(speeds).every(state => state.walk === 0 && state.run === 0);
+                const stationary = twisted.noChase === true || Object.values(twisted.speeds).every(state => state.walk === 0 && state.run === 0);
                 const panicSpeeds = suppression ? speeds.panicSuppressed : speeds.panic;
                 
                 // Calculate colors for each speed
@@ -995,7 +1007,7 @@ const UI = {
                 speedCells.forEach((cell, i) => {
                     const { value, color } = speedData[i];
                     cell.hidden = suppression && i === 2;
-                    cell.textContent = stationary ? 'N/A' : value.toFixed(1);
+                    cell.textContent = stationary ? 'N/A' : displaySpeed(value);
                     const comparisonNote = i === 3
                         ? [speedProfileNote, 'Uses the Toon’s speed during the first 10 seconds of the floor.'].filter(Boolean).join(' ')
                         : speedProfileNote;
@@ -1011,9 +1023,9 @@ const UI = {
         tbody.innerHTML = '';
         
         sortedTwisteds.forEach(twisted => {
-            const speeds = twisted.speeds;
+            const speeds = scenarioSpeeds(twisted.speeds);
             const speedProfileNote = twisted.notes || '';
-            const stationary = twisted.noChase === true || Object.values(speeds).every(state => state.walk === 0 && state.run === 0);
+            const stationary = twisted.noChase === true || Object.values(twisted.speeds).every(state => state.walk === 0 && state.run === 0);
             const panicSpeeds = suppression ? speeds.panicSuppressed : speeds.panic;
             const imagePath = `assets/images/${twisted.image}`;
             
@@ -1079,7 +1091,7 @@ const UI = {
                 const td = document.createElement('td');
                 td.hidden = suppression && i === 2;
                 td.className = stationary ? 'speed-value' : `speed-value ${color}`;
-                td.textContent = stationary ? 'N/A' : value.toFixed(1);
+                td.textContent = stationary ? 'N/A' : displaySpeed(value);
                 const comparisonNote = i === 3
                     ? [speedProfileNote, 'Uses the Toon’s speed during the first 10 seconds of the floor.'].filter(Boolean).join(' ')
                     : speedProfileNote;

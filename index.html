@@ -43,7 +43,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/main.css?v=20261222.1">
+    <link rel="stylesheet" href="css/main.css?v=20261224.1">
     <link rel="stylesheet" href="css/components.css?v=20261220.1">
     <link rel="stylesheet" href="css/responsive.css">
     
@@ -328,6 +328,17 @@
                         <button class="tab-btn" data-tab="twisted-group">Twisted Group</button>
                         <button class="tab-btn" data-tab="machine-stats">Machine Stats</button>
                         <button class="tab-btn" data-tab="cards-debuffs">Cards &amp; Debuffs</button>
+                    </div>
+
+                    <div id="chase-adjustment">
+                        <label for="chase-percent">Chase speed (%)</label>
+                        <input type="number" id="chase-percent" inputmode="decimal" min="0" max="100" step="any" value="0" aria-describedby="chase-help">
+                        <select id="chase-direction" aria-label="Chase speed direction">
+                            <option value="slower">Slower</option>
+                            <option value="faster">Faster</option>
+                        </select>
+                        <button type="button" id="reset-chase" class="sort-btn">Reset</button>
+                        <span id="chase-help" role="status">Enter a net change for all chasing Twisteds.</span>
                     </div>
 
                     <!-- Tab Content: Twisted Speed -->
@@ -749,8 +760,8 @@
     <script src="js/data-loader.js?v=20261222.1"></script>
     <script src="js/custom-content.js?v=20261118.2"></script>
     <script src="js/calculator.js?v=20261220.1"></script>
-    <script src="js/ui.js?v=20261219.1"></script>
-    <script src="js/app.js?v=20261222.1"></script>
+    <script src="js/ui.js?v=20261224.1"></script>
+    <script src="js/app.js?v=20261224.1"></script>
     <script src="js/feedback-config.js?v=20260413"></script>
     <script src="js/feedback.js?v=20261118"></script>
     <script>
