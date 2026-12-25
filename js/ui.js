@@ -116,6 +116,7 @@ const UI = {
             group.querySelector('summary span').textContent = count ? ` · ${count} active` : '';
             total += count;
         });
+        document.querySelector('.stats-display-compact').classList.toggle('lab-active', total > 0);
         document.querySelector('[data-card="timesUp"]').disabled = total > 0;
         document.getElementById('lab-clear').disabled = !total;
         document.getElementById('lab-summary').textContent = cards.timesUp
@@ -731,7 +732,7 @@ const UI = {
         let heartsHTML = '';
         if (toon && toon.baseStats && toon.baseStats.hearts) {
             const hearts = statsResult.final.hearts;
-            heartsHTML = hearts > (statsResult.final.guardedHearts ? 3 : 4) ? `♥ × ${hearts}` : '♥'.repeat(hearts);
+            heartsHTML = hearts > 4 ? `♥ × ${hearts}` : '♥'.repeat(hearts);
             if (statsResult.final.guardedHearts) {
                 heartsHTML += ' + <span class="guarded-heart" role="img" aria-label="One temporary Guarded Heart" title="Guarded for one attack. Clear the guard after use. Multiple guards do not stack.">♥</span>';
             }

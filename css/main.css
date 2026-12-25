@@ -1419,3 +1419,30 @@ button.item-grid-item:focus-visible {
 #lab-groups select { padding: .55rem; background: var(--bg-secondary); border: 1px solid #9581ef;
     color: white; font-size: 1rem; border-radius: .4rem; max-width: 100%; }
 .lab-panel button:disabled, [data-card="timesUp"]:disabled { opacity: .6; cursor: default; }
+
+/* Stacked Lab results can need more room than a five-column table. */
+.stats-display-compact.lab-active { container-type: inline-size; }
+@container (max-width: 440px) {
+    .lab-active .stats-table, .lab-active .stats-table tbody { display: block; }
+    .lab-active .stats-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    .lab-active .stats-table tr {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: center;
+        padding: .35rem;
+        border-top: 1px solid var(--border-color);
+    }
+    .lab-active .stats-table td { border: 0; padding: .12rem; }
+    .lab-active .stat-name { grid-column: span 2; color: white; font-size: .95rem; }
+    .lab-active .stat-stars { text-align: right; }
+    .lab-active td[colspan] { grid-column: 1 / -1; }
+    .lab-active .stat-base::before { content: 'Base'; }
+    .lab-active .stat-modifier::before { content: 'Mod'; }
+    .lab-active .stat-final::before { content: 'Final'; }
+    .lab-active .stats-table td:nth-child(n+3)::before {
+        display: block; color: var(--text-secondary); font: .8rem/1.5 sans-serif;
+    }
+    .lab-active .stat-base:not(.positive, .negative) { color: var(--text-secondary); }
+    .lab-active .stat-final { font-size: .95rem; }
+    .lab-active .stat-final span { display: block; }
+}

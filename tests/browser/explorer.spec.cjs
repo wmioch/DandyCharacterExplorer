@@ -638,3 +638,27 @@ test('Lab cards combine effects, preserve manual chase and clear independently',
     await page.locator('[data-card="timesUp"]').click();
     await expect(page.locator('#lab-fastFeet')).toBeDisabled();
 });
+
+test('Lab cards keep stacked Final values inside the stats panel', async ({ page }) => {
+    await page.locator('[data-item-id="extraction_speed_candy"]').click();
+    await page.locator('[data-tab="cards-debuffs"]').click();
+    await page.locator('[data-card="techSavvy"]').click();
+    await page.locator('#lab-groups').evaluate(groups => {
+        for (const field of groups.querySelectorAll('[data-lab]')) {
+            if (field.type === 'checkbox') field.checked = true;
+            else field.value = ({ dice: '12', labItem: '1' })[field.dataset.lab] || field.options[field.length - 1].value;
+            field.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+    });
+    await expect(finalCell(page, 'Run Speed')).toHaveText('196.56');
+    for (const width of [320, 360, 390, 1366]) {
+        await page.setViewportSize({ width, height: 840 });
+        const overflow = await page.locator('.stats-display-compact').evaluate(panel => {
+            const edge = panel.getBoundingClientRect().right;
+            return Array.from(panel.querySelectorAll('tbody td')).filter(cell =>
+                cell.getBoundingClientRect().right > edge + 1 || cell.scrollWidth > cell.clientWidth + 1
+            ).map(cell => cell.textContent);
+        });
+        expect(overflow, 'Clipping at ' + width).toEqual([]);
+    }
+});
