@@ -34,7 +34,6 @@ const Calculator = {
             rapidFire: ['Rapid Fire', '+30 percentage points of chance', { skillCheckChance: .30 }],
             steadyHands: ['Steady Hands', '+20% window size', { skillCheckSize: .20 }],
             surgical: ['Surgical', '+30% window size', { skillCheckSize: .30 }],
-            goldStar: ['Gold Star', '+0.5 progress per Great', { skillCheckAmount: .5 }],
             extraCredit: ['Extra Credit', '+1 progress per Great', { skillCheckAmount: 1 }]
         },
         'Extraction': {

@@ -160,6 +160,6 @@ In Twisted Speed or Twisted Group, enter the total percentage change and choose 
 
 ### Lab cards
 
-In Cards & Debuffs, expand a category and choose currently active effects. On Boxten, Fast Feet changes Walk from 15 to 16.2 and Pop Quiz raises chance from 25% to 30%. Clear Lab cards restores manual chase and leaves ordinary cards alone. TIME’S UP excludes Lab cards. Select remaining Head Start seconds for the machine forecast. Set conditions, streaks and lost temporary Hearts manually. Item and chase comparisons each represent one card, without automated pickups or enemy behavior. Don’t Panic remains excluded pending a clear Panic formula.
+In Cards & Debuffs, expand a category and choose currently active effects. On Boxten, Fast Feet changes Walk from 15 to 16.2 and Pop Quiz raises chance from 25% to 30%. Clear Lab cards restores manual chase and leaves ordinary cards alone. TIME’S UP excludes Lab cards. Select remaining Head Start seconds for the machine forecast. Set conditions, streaks and lost temporary Hearts manually. Item and chase comparisons each represent one card, without automated pickups or enemy behavior. Gold Star is excluded because its value table and gameplay note disagree. Don’t Panic remains excluded pending a clear Panic formula.
 
 [Card descriptions and item tables](https://dandys-world-robloxhorror.fandom.com/wiki/Cards?oldid=294191)

@@ -623,6 +623,11 @@ test('Lab cards combine effects, preserve manual chase and clear independently',
     await expect(finalCell(page, 'Walk Speed')).toHaveText('16.2');
     await expect(page.locator('[data-card="timesUp"]')).toBeDisabled();
     await expand('Skill Checks');
+    await expect(page.locator('#lab-goldStar')).toHaveCount(0);
+    await expect(page.locator('.lab-panel')).toContainText('Gold Star has conflicting bonuses');
+    await expect(finalCell(page, 'Skill Check Amount')).toHaveText('2.0');
+    await page.locator('#lab-extraCredit').check();
+    await expect(finalCell(page, 'Skill Check Amount')).toHaveText('3.0');
     await page.locator('#lab-popQuiz').check();
     await expect(finalCell(page, 'Skill Check Chance')).toHaveText('30%');
     await expand('Hearts');
