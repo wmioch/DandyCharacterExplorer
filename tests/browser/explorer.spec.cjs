@@ -613,3 +613,28 @@ test('Stacked chase columns fit alongside long names on small screens', async ({
             .filter(cell => cell.scrollWidth > cell.clientWidth + 1).map(cell => cell.className))).toEqual([]);
     }
 });
+
+test('Lab cards combine effects, preserve manual chase and clear independently', async ({ page }) => {
+    await page.locator('[data-tab="cards-debuffs"]').click();
+    const expand = name => page.locator('#lab-groups summary').filter({ hasText: name }).click();
+    await page.locator('[data-card="techSavvy"]').click();
+    await expand('Movement');
+    await page.locator('#lab-fastFeet').check();
+    await expect(finalCell(page, 'Walk Speed')).toHaveText('16.2');
+    await expect(page.locator('[data-card="timesUp"]')).toBeDisabled();
+    await expand('Skill Checks');
+    await page.locator('#lab-popQuiz').check();
+    await expect(finalCell(page, 'Skill Check Chance')).toHaveText('30%');
+    await expand('Hearts');
+    await page.locator('#lab-bubble').check();
+    await expect(page.getByText('Temporary Lab Hearts: 1')).toBeVisible();
+    await expand('Twisted chase');
+    await page.locator('#lab-labChase').selectOption('9');
+    await expect(page.locator('#chase-percent')).toHaveValue('9');
+    await page.locator('#lab-clear').click();
+    await expect(page.locator('#chase-percent')).toHaveValue('0');
+    await expect(finalCell(page, 'Walk Speed')).toHaveText('15.0');
+    await expect(page.locator('[data-card="techSavvy"]')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('[data-card="timesUp"]').click();
+    await expect(page.locator('#lab-fastFeet')).toBeDisabled();
+});

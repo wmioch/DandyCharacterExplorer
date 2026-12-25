@@ -4,6 +4,101 @@
  */
 
 const Calculator = {
+    // Named Lab snapshots. Percentages use the normal modifier pipeline.
+    labCards: {
+        'Movement': {
+            powerWalker: ['Power Walker', '+5% walk', { walkSpeed: .05 }],
+            speedWalker: ['Speed Walker', '+10% walk', { walkSpeed: .10 }],
+            sneakers: ['Sneakers', '+5% sprint', { runSpeed: .05 }],
+            trackStar: ['Track Star', '+12% sprint', { runSpeed: .12 }],
+            fastFeet: ['Fast Feet', '+8% movement', { movementSpeed: .08 }],
+            rally: ['Rally', '+5% movement and +15% regeneration', { movementSpeed: .05, staminaRegen: .15 }],
+            rowdy: ['Rowdy', '+10% sprint and +20% stamina. Twisted detection also increases.', { runSpeed: .10, stamina: .20 }],
+            turbo: ['Turbo', '+25% sprint and +30% regeneration', { runSpeed: .25, staminaRegen: .30 }],
+            personalSpace: ['Personal Space', '+10% movement when no teammate is within 20 studs', { movementSpeed: .10 }],
+            adrenaline: ['Adrenaline', '+30% sprint while chased', { runSpeed: .30 }],
+            gainingSpeed: ['Gaining Speed', '+3% sprint per uninterrupted second. Reset when walking.', { runSpeed: .03 }, 7, 's'],
+            dice: ['Roll the Dice', 'Select the movement result for this floor.', { movementSpeed: .01 }, { 12: '+12%', '-5': '−5%' }]
+        },
+        'Stamina': {
+            jogger: ['Jogger', '+15% stamina', { stamina: .15 }],
+            catchBreath: ['Catch Your Breath', '+15% regeneration', { staminaRegen: .15 }],
+            secondWind: ['Second Wind', '+25% stamina and regeneration', { stamina: .25, staminaRegen: .25 }],
+            marathoner: ['Marathoner', '+45% stamina and regeneration', { stamina: .45, staminaRegen: .45 }],
+            rhythm: ['Finding Rhythm', '+10% regeneration per consecutive Great', { staminaRegen: .10 }, 3, 'Great'],
+            cardio: ['Cardio', '+5 stamina on selection and each even floor. Choose total earned.', { flatStamina: 5 }, 16, 'stamina', 5]
+        },
+        'Skill Checks': {
+            popQuiz: ['Pop Quiz', '+5 percentage points of chance', { skillCheckChance: .05 }],
+            sharpFocus: ['Sharp Focus', '+15 percentage points of chance', { skillCheckChance: .15 }],
+            rapidFire: ['Rapid Fire', '+30 percentage points of chance', { skillCheckChance: .30 }],
+            steadyHands: ['Steady Hands', '+20% window size', { skillCheckSize: .20 }],
+            surgical: ['Surgical', '+30% window size', { skillCheckSize: .30 }],
+            goldStar: ['Gold Star', '+0.5 progress per Great', { skillCheckAmount: .5 }],
+            extraCredit: ['Extra Credit', '+1 progress per Great', { skillCheckAmount: 1 }]
+        },
+        'Extraction': {
+            tuneUp: ['Tune-Up', '+10% extraction', { extractionSpeed: .10 }],
+            overclock: ['Overclock', '+20% extraction', { extractionSpeed: .20 }],
+            autopilot: ['Autopilot', '+32% extraction', { extractionSpeed: .32 }],
+            assembly: ['Assembly Line', '+20% extraction and +40% window size', { extractionSpeed: .20, skillCheckSize: .40 }],
+            headsDown: ['Heads Down', '+30% extraction and −15% walk', { extractionSpeed: .30, walkSpeed: -.15 }],
+            wired: ['Wired', '+12% walk and +30% regeneration, −20% extraction', { walkSpeed: .12, staminaRegen: .30, extractionSpeed: -.20 }],
+            lastStand: ['Last Stand', '+25% movement and extraction as the last Toon', { movementSpeed: .25, extractionSpeed: .25 }],
+            glassCannon: ['Glass Cannon', '+18% movement and extraction. One hit downs you on the challenge floor.', { movementSpeed: .18, extractionSpeed: .18 }],
+            chainReaction: ['Chain Reaction', '+6% extraction per machine finished this floor', { extractionSpeed: .06 }, 10, 'finished'],
+            hotStreak: ['Hot Streak', '+5% extraction per consecutive Great', { extractionSpeed: .05 }, 8, 'Great'],
+            headStart: ['Head Start', '+50% extraction and −25% window size. Set seconds left of the first 90.', { extractionSpeed: .50, skillCheckSize: -.25 }, 90, 's']
+        },
+        'Hearts': {
+            extraHeart: ['Extra Heart', '+1 maximum Heart', { hearts: 1 }],
+            allNothing: ['All or Nothing', '+1 maximum Heart after surviving the challenge floor', { hearts: 1 }],
+            bubble: ['Bubble Wrap', 'One temporary Heart until lost', { temporary: 1 }],
+            spareParts: ['Spare Parts', 'One extra Heart until lost. More Twisteds next floor.', { temporary: 1 }],
+            cutCorners: ['Cut Corners', '−1 maximum Heart and +30% extraction', { hearts: -1, extractionSpeed: .30 }],
+            empty: ['Running on Empty', '−1 maximum Heart and +40% stamina and regeneration', { hearts: -1, stamina: .40, staminaRegen: .40 }],
+            lightFeet: ['Light on Your Feet', '−1 maximum Heart, +20% movement and +40% stealth', { hearts: -1, movementSpeed: .20, stealth: .40 }],
+            fightFlight: ['Fight or Flight', 'At one remaining Heart, +25% movement and extraction, −40% stealth', { movementSpeed: .25, extractionSpeed: .25, stealth: -.40 }]
+        },
+        'Timed items': {
+            labItem: ['Item card', 'Staying Power extends eligible durations by 20%, Extended Play by 50%. Concentrated halves duration with 1.5× eligible boosts. Hot Potato doubles eligible boosts within five seconds of pickup. Duration affects machine forecasts.', {}, {
+                1: 'Staying Power', 2: 'Extended Play', 3: 'Concentrated', 4: 'Hot Potato'
+            }]
+        },
+        'Twisted chase': {
+            labChase: ['Chase card', 'Replaces the manual chase adjustment. Only chase speed is modeled.', {}, {
+                9: 'Restless (−9%)', 6: 'Slow Motion (−6%)', 15: 'Sugar Crash (−15%)'
+            }]
+        }
+    },
+
+    labEffects(cards = {}) {
+        const effects = { temporary: 0, hearts: 0, flatStamina: 0 };
+        for (const category of Object.values(this.labCards)) {
+            for (const [id, [, , stats]] of Object.entries(category)) {
+                if (!cards[id]) continue;
+                const count = id === 'headStart' ? 1 : Number(cards[id]);
+                for (const [stat, value] of Object.entries(stats)) {
+                    const amount = value * count;
+                    if (['temporary', 'hearts', 'flatStamina'].includes(stat)) effects[stat] += amount;
+                    else (effects[stat] ??= []).push(amount);
+                }
+            }
+        }
+        return effects;
+    },
+
+    labItemFactors(id, option) {
+        const enhanced = ['chocolate', 'gumballs', 'stamina_candy', 'stealth_candy',
+            'extraction_speed_candy', 'instructions', 'protein_bar', 'speed_candy',
+            'bonbon', 'jawbreaker', 'box_o_chocolates'].includes(id);
+        const timed = enhanced || ['stopwatch', 'skill_check_candy', 'air_horn'].includes(id);
+        return {
+            duration: timed ? [1, 1.2, 1.5, .5, 1][option] || 1 : 1,
+            potency: enhanced ? [1, 1, 1, 1.5, 2][option] || 1 : 1
+        };
+    },
+
     /**
      * Calculate final stats for a toon with all modifiers applied
      * @param {Object} toon - The selected toon
@@ -98,6 +193,16 @@ const Calculator = {
             skillCheckChance: { multiplicative: [], additive: 0 },
             staminaRegen: { multiplicative: [], additive: 0 }
         };
+
+        const lab = this.labEffects(scenario?.cards);
+        baseStats.stamina += lab.flatStamina;
+        for (const [stat, values] of Object.entries(lab)) {
+            if (!modifiers[stat]) continue;
+            for (const value of values) {
+                if (stat === 'skillCheckAmount' || stat === 'skillCheckChance') modifiers[stat].additive += value;
+                else modifiers[stat].multiplicative.push({ value, cap: null });
+            }
+        }
 
         // Apply player toon abilities
         this._applyPlayerAbilities(toon, modifiers, teamSize, machineCompletionCount, scenario?.abilityStacks);
@@ -223,17 +328,18 @@ const Calculator = {
         // Add item modifiers (with counts)
         items.forEach(itemObj => {
             if (itemObj.item && itemObj.item.effects && itemObj.count > 0) {
+                const { potency } = this.labItemFactors(itemObj.item.id, scenario?.cards?.labItem);
                 itemObj.item.effects.forEach(effect => {
                     if (effect.applicationType === 'additive') {
                         const stat = this._mapTargetStat(effect.targetStat);
-                        if (modifiers[stat]) modifiers[stat].additive += effect.value * itemObj.count;
+                        if (modifiers[stat]) modifiers[stat].additive += effect.value * potency * itemObj.count;
                     } else if (effect.applicationType === 'multiplicative') {
                         const stat = this._mapTargetStat(effect.targetStat);
                         if (modifiers[stat]) {
                             // Add modifier once per item count
                             for (let i = 0; i < itemObj.count; i++) {
                                 modifiers[stat].multiplicative.push({
-                                    value: effect.value,
+                                    value: effect.value * potency,
                                     cap: null
                                 });
                             }
@@ -309,7 +415,9 @@ const Calculator = {
                 this._applyAllModifiers(baseStats.skillCheckChance, modifiers.skillCheckChance, false)
             ),
             staminaRegen: this._applyAllModifiers(STAMINA_REGEN_BASE, modifiers.staminaRegen),
-            hearts: baseStats.hearts,
+            hearts: Math.max(1, baseStats.hearts + lab.hearts),
+            labHearts: lab.temporary,
+            invalidHeartCost: baseStats.hearts + lab.hearts < 1,
             guardedHearts: hasTeamGuard || hasSoloGuard ? 1 : 0
         };
 
@@ -1096,7 +1204,7 @@ const Calculator = {
             state.teamSize || 1,
             Number.isFinite(Number(state.machineCompletionCount)) ? Number(state.machineCompletionCount) : 1,
             (state.floorParity || state.paintBucketBoost || state.extractingFromMachine
-                || state.floorEffects || state.debuffs?.crumby || state.nearbyTwisteds || state.missingTeamHearts) ? {
+                || state.cards || state.floorEffects || state.debuffs?.crumby || state.nearbyTwisteds || state.missingTeamHearts) ? {
                 nearbyTwisteds: state.nearbyTwisteds,
                 missingTeamHearts: state.missingTeamHearts,
                 floorParity: state.floorParity,
@@ -1125,6 +1233,16 @@ const Calculator = {
             state.activeAbilities || []
         );
 
+        if (machineState.cards.headStart) {
+            timedAbilityItems.push({
+                id: 'lab_head_start', name: 'Head Start', duration: machineState.cards.headStart,
+                effects: [
+                    { targetStat: 'extractionSpeed', applicationType: 'multiplicative', value: .5 },
+                    { targetStat: 'skillCheckSize', applicationType: 'multiplicative', value: -.25 }
+                ]
+            });
+            machineState.cards.headStart = 0;
+        }
         machineState.selectedToon = machineToon;
         machineState.activeAbilities = this._stripTimedMachineTeamAbilities(machineState.activeAbilities || []);
         machineState.activeItems = [...(machineState.activeItems || []), ...timedAbilityItems.map(item => ({ item, count: 1 }))];
@@ -1139,6 +1257,7 @@ const Calculator = {
     _createPermanentMachineBaseState(state) {
         const baseState = this._cloneCalculationState(state);
 
+        baseState.cards.headStart = 0;
         baseState.selectedToon = this._stripTimedMachineAbilitiesFromToon(baseState.selectedToon);
         baseState.activeAbilities = this._stripTimedMachineTeamAbilities(baseState.activeAbilities || []);
         baseState.activeItems = (baseState.activeItems || []).filter(itemObj => {
@@ -1368,7 +1487,7 @@ const Calculator = {
             const count = itemObj.count || 1;
 
             if (item && item.duration && item.duration > 0 && item.id !== 'jumper_cable' && count > 0) {
-                let duration = item.duration;
+                let duration = item.duration * this.labItemFactors(item.id, state.cards?.labItem).duration;
 
                 if (hasGlazedFondantBag && this._isGlazedFondantItem(item.id)) {
                     duration += 4;

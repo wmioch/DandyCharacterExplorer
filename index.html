@@ -43,7 +43,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/main.css?v=20261224.1">
+    <link rel="stylesheet" href="css/main.css?v=20261226.1">
     <link rel="stylesheet" href="css/components.css?v=20261220.1">
     <link rel="stylesheet" href="css/responsive.css">
     
@@ -409,6 +409,17 @@
                         <h3 class="section-heading">Cards</h3>
                         <p class="machine-stats-help">Select cards already chosen during your run. Each card applies once. Select TIME’S UP only after completing Dyle’s floor and earning its stamina reward. This card is unavailable in The Labs.</p>
                         <div class="scenario-icon-grid" id="card-icons"></div>
+                        <section class="lab-panel" aria-labelledby="lab-title">
+                            <div class="lab-heading">
+                                <h3 id="lab-title" class="section-heading">Lab cards</h3>
+                                <button type="button" id="lab-clear" class="sort-btn">Clear Lab cards</button>
+                            </div>
+                            <p id="lab-summary" role="status"></p>
+                            <p class="machine-stats-help">Select active effects. Set streaks and conditions manually. Combined bonuses are estimates using the Explorer’s normal modifiers. Don’t Panic is omitted until its speed calculation is clear.</p>
+                            <p id="lab-warning" role="alert"></p>
+                            <div id="lab-groups"></div>
+                            <p class="machine-stats-help">Health shows capacity. Update Looey’s tier manually. Healing, detection, patrols and damage are outside this comparison. TIME’S UP is unavailable with Lab cards.</p>
+                        </section>
                         <section class="scenario-note floor-effects" aria-labelledby="floor-effects-title">
                             <h3 id="floor-effects-title" class="section-heading">Floor effects</h3>
                             <label><input type="checkbox" id="iced-over"> Iced Over · +25% movement speed</label>
@@ -759,9 +770,9 @@
     <!-- Scripts -->
     <script src="js/data-loader.js?v=20261222.1"></script>
     <script src="js/custom-content.js?v=20261118.2"></script>
-    <script src="js/calculator.js?v=20261220.1"></script>
-    <script src="js/ui.js?v=20261224.1"></script>
-    <script src="js/app.js?v=20261224.1"></script>
+    <script src="js/calculator.js?v=20261226.1"></script>
+    <script src="js/ui.js?v=20261226.1"></script>
+    <script src="js/app.js?v=20261226.1"></script>
     <script src="js/feedback-config.js?v=20260413"></script>
     <script src="js/feedback.js?v=20261118"></script>
     <script>

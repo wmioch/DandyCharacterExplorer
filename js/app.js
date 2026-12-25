@@ -104,6 +104,7 @@ const App = {
         const toonGrid = document.getElementById('toon-grid');
         const percent = document.getElementById('chase-percent');
         const direction = document.getElementById('chase-direction');
+        UI.populateLabCards(this.state, () => this.updateDisplay());
         const adjustChase = () => {
             const valid = percent.validity.valid && Number.isFinite(percent.valueAsNumber);
             this.state.chasePercent = valid ? percent.valueAsNumber * (direction.value === 'slower' ? -1 : 1) : 0;
@@ -1526,7 +1527,7 @@ const App = {
         const hasPullToy = this.state.equippedTrinkets.some(entry => (entry.trinket || entry).id === 'pull_toy');
         const openingStats = hasPullToy ? this.getCalculatedStats(false, true) : null;
         if (stats) {
-            UI.updateTwistedTable(twisteds, stats.final.walkSpeed, stats.final.runSpeed, true, panicStats?.final, this.state.cards.suppression, openingStats?.final, this.state.chasePercent);
+            UI.updateTwistedTable(twisteds, stats.final.walkSpeed, stats.final.runSpeed, true, panicStats?.final, this.state.cards.suppression, openingStats?.final, -this.state.cards.labChase || this.state.chasePercent);
         } else {
             UI.updateTwistedTable(twisteds, 0, 0, true);
         }
@@ -1624,10 +1625,18 @@ const App = {
         if (!hasStarPillow) this.state.extractingFromMachine = false;
         document.getElementById('star-pillow-container').hidden = !hasStarPillow;
         document.getElementById('extracting-from-machine').checked = this.state.extractingFromMachine;
-        const stats = this.getCalculatedStats();
+        let stats = this.getCalculatedStats();
+        const invalidCost = stats?.final.invalidHeartCost;
+        if (invalidCost) {
+            for (const key of ['cutCorners', 'empty', 'lightFeet']) delete this.state.cards[key];
+            stats = this.getCalculatedStats();
+        }
+        document.getElementById('lab-warning').textContent = invalidCost
+            ? 'Heart costs cleared. Keep at least one maximum Heart.' : '';
         const advanced = document.getElementById('advanced-mode');
         advanced.classList.toggle('enabled', this.state.advancedMode);
         advanced.setAttribute('aria-pressed', String(this.state.advancedMode));
+        UI.updateLabCards(this.state);
         UI.updateScenarioIcons(this.state);
         const hasWhisperingFlower = this.state.equippedTrinkets.some(entry => (entry.trinket || entry).id === 'whispering_flower');
         document.getElementById('held-items-container').hidden = !hasWhisperingFlower;
@@ -1677,7 +1686,7 @@ const App = {
         UI.updateTeamToonSelection(this.state.teamToons, this.state.selectedToon ? this.state.selectedToon.id : null);
         
         if (stats) {
-            UI.updateTwistedGroup(stats.final, panicStats?.final, openingStats?.final, this.state.cards.suppression, hasAlarm, this.state.chasePercent);
+            UI.updateTwistedGroup(stats.final, panicStats?.final, openingStats?.final, this.state.cards.suppression, hasAlarm, -this.state.cards.labChase || this.state.chasePercent);
             // Update stats table (pass the selected toon for star ratings and conditional stat set)
             UI.updateStatsDisplay(stats, this.state.selectedToon, this.state.selectedConditionalStat, this.state.advancedMode, panicStats?.final, openingStats?.final);
             console.log('🔍 TOON STATS - Extraction Speed:', stats.final.extractionSpeed);
@@ -1731,7 +1740,7 @@ const App = {
                 }
             }
             
-            UI.updateTwistedTable(twisteds, stats.final.walkSpeed, stats.final.runSpeed, true, panicStats?.final, this.state.cards.suppression, openingStats?.final, this.state.chasePercent);
+            UI.updateTwistedTable(twisteds, stats.final.walkSpeed, stats.final.runSpeed, true, panicStats?.final, this.state.cards.suppression, openingStats?.final, -this.state.cards.labChase || this.state.chasePercent);
         }
 
         // Sync trinket UI selections after machine calculation so Stress Ball can show max stacks.

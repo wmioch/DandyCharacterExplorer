@@ -68,6 +68,73 @@ const UI = {
         compare('Suppressed Panic' + duration, 'panicSuppressed', panic);
     },
 
+    populateLabCards(state, onChange) {
+        const groups = document.getElementById('lab-groups');
+        for (const [category, entries] of Object.entries(Calculator.labCards)) {
+            const group = document.createElement('details');
+            group.innerHTML = `<summary>${category}<span></span></summary>`;
+            for (const [id, [name, description, , options, unit, scale = 1]] of Object.entries(entries)) {
+                const label = document.createElement('label');
+                label.innerHTML = `<span><strong>${name}</strong>${description}</span>`;
+                const field = document.createElement(options ? 'select' : 'input');
+                field.id = 'lab-' + id;
+                field.dataset.lab = id;
+                field.setAttribute('aria-label', name);
+                if (options) {
+                    field.add(new Option('Off', '0'));
+                    const values = typeof options === 'number'
+                        ? Array.from({ length: options }, (_, i) => [i + 1, `${(i + 1) * scale} ${unit}`])
+                        : Object.entries(options);
+                    for (const [value, title] of values) field.add(new Option(title, value));
+                } else field.type = 'checkbox';
+                field.addEventListener('change', () => {
+                    state.cards[id] = options ? Number(field.value) : field.checked;
+                    onChange();
+                });
+                label.append(field);
+                group.append(label);
+            }
+            groups.append(group);
+        }
+        document.getElementById('lab-clear').addEventListener('click', () => {
+            groups.querySelectorAll('[data-lab]').forEach(field => { delete state.cards[field.dataset.lab]; });
+            onChange();
+        });
+    },
+
+    updateLabCards({ cards }) {
+        let total = 0;
+        document.querySelectorAll('#lab-groups details').forEach(group => {
+            let count = 0;
+            group.querySelectorAll('[data-lab]').forEach(field => {
+                const value = cards[field.dataset.lab];
+                if (value) count++;
+                if (field.type === 'checkbox') field.checked = !!value;
+                else field.value = String(value || 0);
+                field.disabled = cards.timesUp;
+            });
+            group.querySelector('summary span').textContent = count ? ` · ${count} active` : '';
+            total += count;
+        });
+        document.querySelector('[data-card="timesUp"]').disabled = total > 0;
+        document.getElementById('lab-clear').disabled = !total;
+        document.getElementById('lab-summary').textContent = cards.timesUp
+            ? 'Turn off TIME’S UP to use Lab cards.'
+            : `${total} active · Lab cards and TIME’S UP are separate modes.`;
+        const percent = document.getElementById('chase-percent');
+        const direction = document.getElementById('chase-direction');
+        const help = document.getElementById('chase-help');
+        if (cards.labChase) {
+            if (!percent.disabled) this.manualChase = [percent.value, direction.value, help.textContent];
+            percent.value = cards.labChase;
+            direction.value = 'slower';
+            help.textContent = 'Lab chase card active. Clear it in Cards & Debuffs to edit.';
+        } else if (percent.disabled && this.manualChase) {
+            [percent.value, direction.value, help.textContent] = this.manualChase;
+        }
+        percent.disabled = direction.disabled = document.getElementById('reset-chase').disabled = !!cards.labChase;
+    },
+
     populateScenarioIcons(state, onChange) {
         const debuffs = [
             ['slow', 'Slow', '↘', 'Movement speed', [15, 25, 50]],
@@ -664,7 +731,7 @@ const UI = {
         let heartsHTML = '';
         if (toon && toon.baseStats && toon.baseStats.hearts) {
             const hearts = statsResult.final.hearts;
-            heartsHTML = hearts > 6 ? `♥ × ${hearts}` : '♥'.repeat(hearts);
+            heartsHTML = hearts > (statsResult.final.guardedHearts ? 3 : 4) ? `♥ × ${hearts}` : '♥'.repeat(hearts);
             if (statsResult.final.guardedHearts) {
                 heartsHTML += ' + <span class="guarded-heart" role="img" aria-label="One temporary Guarded Heart" title="Guarded for one attack. Clear the guard after use. Multiple guards do not stack.">♥</span>';
             }
@@ -694,6 +761,7 @@ const UI = {
                         <td class="stat-modifier">-</td>
                         <td class="stat-final">-</td>
                     </tr>
+                    ${statsResult.final.labHearts ? `<tr><td colspan="5">Temporary Lab Hearts: ${statsResult.final.labHearts}</td></tr>` : ''}
                 `;
             }
             

@@ -157,3 +157,9 @@ These are starter builds drawn from the strategy sections of the [Toon entries](
 ### Twisted chase speed
 
 In Twisted Speed or Twisted Group, enter the total percentage change and choose Slower or Faster. For example, 9% slower takes Astro from 19 to 17.29. Enter a decimal percentage such as 2.5 for 2.5%. The adjustment applies once to each chase profile, including custom Twisteds, Panic and suppressed Panic. It leaves patrol speeds, non-chasers and player stats alone. Card stacking and cornering are manual scenarios. Adjusted values display up to three decimals. Reset restores the original speeds and retains your group.
+
+### Lab cards
+
+In Cards & Debuffs, expand a category and choose currently active effects. On Boxten, Fast Feet changes Walk from 15 to 16.2 and Pop Quiz raises chance from 25% to 30%. Clear Lab cards restores manual chase and leaves ordinary cards alone. TIME’S UP excludes Lab cards. Select remaining Head Start seconds for the machine forecast. Set conditions, streaks and lost temporary Hearts manually. Item and chase comparisons each represent one card, without automated pickups or enemy behavior. Don’t Panic remains excluded pending a clear Panic formula.
+
+[Card descriptions and item tables](https://dandys-world-robloxhorror.fandom.com/wiki/Cards?oldid=294191)
