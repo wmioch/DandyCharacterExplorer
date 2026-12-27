@@ -544,6 +544,7 @@
       "id": "finn",
       "trinketBuild": "checks",
       "name": "Finn",
+      "image_name": "finn-render.webp",
       "description": "Finn is a fishbowl Toon who gets speed boosts when machines are completed. He's enthusiastic and motivated by progress!",
       "baseStats": {
         "walkSpeed": 15,
@@ -678,6 +679,7 @@
       "id": "gigi",
       "trinketBuild": "checks",
       "name": "Gigi",
+      "image_name": "gigi-render.webp",
       "description": "Gigi is a gacha machine Toon who can grant herself random items. She's lucky and fun, always ready for a surprise!",
       "baseStats": {
         "walkSpeed": 15,
@@ -1432,6 +1434,7 @@
       "id": "sprout",
       "trinketBuild": "walk",
       "name": "Sprout",
+      "image_name": "sprout-render.webp",
       "description": "Sprout is a strawberry Toon who can heal teammates and see everyone's health status. He's caring and protective, always watching over his friends!",
       "baseStats": {
         "walkSpeed": 17.5,
@@ -1515,6 +1518,7 @@
       "id": "tisha",
       "trinketBuild": "checks",
       "name": "Tisha",
+      "image_name": "tisha-render.webp",
       "description": "Tisha is a tissuebox Toon who loves to clean and organize. She's very fast and efficient, always keeping things tidy!",
       "baseStats": {
         "walkSpeed": 17.5,

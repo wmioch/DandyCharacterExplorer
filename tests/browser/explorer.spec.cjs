@@ -281,7 +281,7 @@ test('Connie and Squirm remain neutral N/A through sorting and Suppression', asy
         await expect(twisted.locator('.speed-value').first()).toHaveAttribute('class', 'speed-value');
     }
     const squirm = table.getByRole('row').filter({ hasText: 'Twisted Squirm' });
-    await expect(squirm.locator('.twisted-image')).toHaveCSS('background-image', /squirm\.png/);
+    await expect(squirm.locator('.twisted-image')).toHaveCSS('background-image', /squirm-render\.webp/);
     await page.locator('#sort-name').click();
     await page.locator('[data-tab="cards-debuffs"]').click();
     await page.locator('[data-card="suppression"]').click();
@@ -665,5 +665,22 @@ test('Lab cards keep stacked Final values inside the stats panel', async ({ page
             ).map(cell => cell.textContent);
         });
         expect(overflow, 'Clipping at ' + width).toEqual([]);
+    }
+});
+
+test('Current portraits load in the Toon grid and sorted Twisted profiles', async ({ page }) => {
+    for (const id of ['finn', 'gigi', 'sprout', 'tisha']) {
+        await expect(page.locator('[data-toon-id="' + id + '"] .toon-grid-image'))
+            .toHaveCSS('background-image', new RegExp(id + '-render[.]webp'));
+    }
+    for (const sort of ['#sort-name', '#sort-speed']) {
+        await page.locator(sort).click();
+        const table = page.locator('.twisted-table-compact tbody');
+        await expect(table.locator('.twisted-image')).toHaveCount(45);
+        await expect.poll(() => table.locator('.twisted-image').evaluateAll(nodes =>
+            nodes.filter(el => getComputedStyle(el).backgroundImage.includes('-render.webp')).length
+        )).toBe(42); // Both Coal profiles use one portrait.
+        await expect(table.locator('tr').filter({ hasText: 'Twisted Bobette' }).locator('.speed-value').first())
+            .toHaveAttribute('title', /Experimental Bobette.*chase at 25/);
     }
 });

@@ -1,3 +1,8 @@
+## 2026-12-28 – Portraits and Bobette’s speed note
+
+- Updated Finn, Gigi, Sprout, Tisha and 41 Twisted portraits using the individual Render images linked from the [Toon](https://dandysworldwiki.org/wiki/toons/) and [Twisted](https://dandysworldwiki.org/wiki/twisteds/) rosters. Original artwork belongs to its rights holders, including BlushCrunch Studio.
+- [Experimental Bobette](https://dandys-world-robloxhorror.fandom.com/wiki/Twisted_Bobette/HM-001-EX-01?oldid=295037) now lists the same normal walk and chase speeds as regular Bobette. The Panic comparison still covers regular Bobette only.
+
 ## 2026-12-20 – Floor effects
 
 - In Cards & Debuffs, select [Iced Over](https://dandys-world-robloxhorror.fandom.com/wiki/Iced_Over?oldid=291925), a single [Present role](https://dandys-world-robloxhorror.fandom.com/wiki/Multipliers?oldid=291745) or a [nearby Spectator](https://dandys-world-robloxhorror.fandom.com/wiki/Spectate_Mode?oldid=291997). These manual snapshots use the Explorer’s usual multiplicative modifiers. Clear floor effects preserves cards and debuffs.

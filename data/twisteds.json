@@ -39,7 +39,7 @@
           "run": 21.85
         }
       },
-      "image": "twisteds/bassie.png"
+      "image": "twisteds/bassie-render.webp"
     },
     {
       "id": "twisted_blot",
@@ -59,7 +59,7 @@
           "run": 0
         }
       },
-      "image": "twisteds/blot.png",
+      "image": "twisteds/blot-render.webp",
       "notes": "Static - does not move"
     },
     {
@@ -80,8 +80,8 @@
           "run": 28.75
         }
       },
-      "notes": "Regular Twisted Bobette walks at 8. This comparison excludes Experimental Bobette (HM-001-EX-01), whose speeds are unconfirmed.",
-      "image": "twisteds/bobette.png"
+      "notes": "Regular and Experimental Bobette (HM-001-EX-01) both walk at 8 and chase at 25 normally. Panic values here cover regular Bobette.",
+      "image": "twisteds/bobette-render.webp"
     },
     {
       "id": "twisted_boxten",
@@ -101,7 +101,7 @@
           "run": 20.7
         }
       },
-      "image": "twisteds/boxten.png"
+      "image": "twisteds/boxten-render.webp"
     },
     {
       "id": "twisted_brightney",
@@ -121,7 +121,7 @@
           "run": 20.7
         }
       },
-      "image": "twisteds/brightney.png"
+      "image": "twisteds/brightney-render.webp"
     },
     {
       "id": "twisted_brusha",
@@ -141,7 +141,7 @@
           "run": 20.7
         }
       },
-      "image": "twisteds/brusha.png"
+      "image": "twisteds/brusha-render.webp"
     },
     {
       "id": "twisted_coal_normal",
@@ -161,7 +161,7 @@
           "run": 18.4
         }
       },
-      "image": "twisteds/coal.png"
+      "image": "twisteds/coal-render.webp"
     },
     {
       "id": "twisted_coal_enraged",
@@ -182,7 +182,7 @@
           "run": 28.75
         }
       },
-      "image": "twisteds/coal.png"
+      "image": "twisteds/coal-render.webp"
     },
     {
       "id": "twisted_cocoa",
@@ -202,7 +202,7 @@
           "run": 24.15
         }
       },
-      "image": "twisteds/cocoa.png"
+      "image": "twisteds/cocoa-render.webp"
     },
     {
       "id": "twisted_connie",
@@ -224,7 +224,7 @@
           "run": null
         }
       },
-      "image": "twisteds/connie.png",
+      "image": "twisteds/connie-render.webp",
       "notes": "Only walks, does not chase"
     },
     {
@@ -245,7 +245,7 @@
           "run": 20.7
         }
       },
-      "image": "twisteds/cosmo.png"
+      "image": "twisteds/cosmo-render.webp"
     },
     {
       "id": "twisted_eclipse",
@@ -265,7 +265,7 @@
           "run": 21.85
         }
       },
-      "image": "twisteds/eclipse.png"
+      "image": "twisteds/eclipse-render.webp"
     },
     {
       "id": "twisted_eggson",
@@ -285,7 +285,7 @@
           "run": 20.7
         }
       },
-      "image": "twisteds/eggson.png"
+      "image": "twisteds/eggson-render.webp"
     },
     {
       "id": "twisted_finn",
@@ -305,7 +305,7 @@
           "run": 18.4
         }
       },
-      "image": "twisteds/finn.png"
+      "image": "twisteds/finn-render.webp"
     },
     {
       "id": "twisted_flutter",
@@ -325,7 +325,7 @@
           "run": 21.275
         }
       },
-      "image": "twisteds/flutter.png"
+      "image": "twisteds/flutter-render.webp"
     },
     {
       "id": "twisted_flyte",
@@ -345,7 +345,7 @@
           "run": 20.125
         }
       },
-      "image": "twisteds/flyte.png"
+      "image": "twisteds/flyte-render.webp"
     },
     {
       "id": "twisted_gigi",
@@ -365,7 +365,7 @@
           "run": 21.85
         }
       },
-      "image": "twisteds/gigi.png"
+      "image": "twisteds/gigi-render.webp"
     },
     {
       "id": "twisted_ginger",
@@ -385,7 +385,7 @@
           "run": 16.8
         }
       },
-      "image": "twisteds/ginger.png"
+      "image": "twisteds/ginger-render.webp"
     },
     {
       "id": "twisted_glisten",
@@ -405,7 +405,7 @@
           "run": 27.6
         }
       },
-      "image": "twisteds/glisten.png",
+      "image": "twisteds/glisten-render.webp",
       "notes": "Enraged speed profile; cannot attack while passive."
     },
     {
@@ -426,7 +426,7 @@
           "run": 18.4
         }
       },
-      "image": "twisteds/goob.png"
+      "image": "twisteds/goob-render.webp"
     },
     {
       "id": "twisted_gourdy",
@@ -446,7 +446,7 @@
           "run": 29.9
         }
       },
-      "image": "twisteds/gourdy.png",
+      "image": "twisteds/gourdy-render.webp",
       "notes": "Enraged speed profile; stationary while passive. The rage meter and state transitions are not simulated."
     },
     {
@@ -467,7 +467,7 @@
           "run": 20.7
         }
       },
-      "image": "twisteds/looey.png"
+      "image": "twisteds/looey-render.webp"
     },
     {
       "id": "twisted_pebble",
@@ -487,7 +487,7 @@
           "run": 27.6
         }
       },
-      "image": "twisteds/pebble.png"
+      "image": "twisteds/pebble-render.webp"
     },
     {
       "id": "twisted_poppy",
@@ -507,7 +507,7 @@
           "run": 20.7
         }
       },
-      "image": "twisteds/poppy.png"
+      "image": "twisteds/poppy-render.webp"
     },
     {
       "id": "twisted_razzle_and_dazzle",
@@ -527,7 +527,7 @@
           "run": 0
         }
       },
-      "image": "twisteds/razzle_and_dazzle.png",
+      "image": "twisteds/razzle_and_dazzle-render.webp",
       "notes": "Static - does not move"
     },
     {
@@ -548,7 +548,7 @@
           "run": 20.7
         }
       },
-      "image": "twisteds/ribecca.png"
+      "image": "twisteds/ribecca-render.webp"
     },
     {
       "id": "twisted_rodger",
@@ -568,7 +568,7 @@
           "run": 0
         }
       },
-      "image": "twisteds/rodger.png",
+      "image": "twisteds/rodger-render.webp",
       "notes": "Static - does not move"
     },
     {
@@ -589,7 +589,7 @@
           "run": 20.7
         }
       },
-      "image": "twisteds/rudie.png"
+      "image": "twisteds/rudie-render.webp"
     },
     {
       "id": "twisted_scraps",
@@ -609,7 +609,7 @@
           "run": 18.4
         }
       },
-      "image": "twisteds/scraps.png"
+      "image": "twisteds/scraps-render.webp"
     },
     {
       "id": "twisted_shelly",
@@ -629,7 +629,7 @@
           "run": 23.0
         }
       },
-      "image": "twisteds/shelly.png"
+      "image": "twisteds/shelly-render.webp"
     },
     {
       "id": "twisted_shrimpo",
@@ -649,7 +649,7 @@
           "run": 18.975
         }
       },
-      "image": "twisteds/shrimpo.png"
+      "image": "twisteds/shrimpo-render.webp"
     },
     {
       "id": "twisted_soulvester",
@@ -669,7 +669,7 @@
           "run": 18.4
         }
       },
-      "image": "twisteds/soulvester.png"
+      "image": "twisteds/soulvester-render.webp"
     },
     {
       "id": "twisted_sprout",
@@ -689,7 +689,7 @@
           "run": 19.55
         }
       },
-      "image": "twisteds/sprout.png"
+      "image": "twisteds/sprout-render.webp"
     },
     {
       "id": "twisted_teagan",
@@ -709,7 +709,7 @@
           "run": 21.275
         }
       },
-      "image": "twisteds/teagan.png"
+      "image": "twisteds/teagan-render.webp"
     },
     {
       "id": "twisted_tisha",
@@ -729,7 +729,7 @@
           "run": 20.7
         }
       },
-      "image": "twisteds/tisha.png"
+      "image": "twisteds/tisha-render.webp"
     },
     {
       "id": "twisted_toodles",
@@ -749,7 +749,7 @@
           "run": 23.0
         }
       },
-      "image": "twisteds/toodles.png"
+      "image": "twisteds/toodles-render.webp"
     },
     {
       "id": "twisted_vee",
@@ -769,7 +769,7 @@
           "run": 20.7
         }
       },
-      "image": "twisteds/vee.png"
+      "image": "twisteds/vee-render.webp"
     },
     {
       "id": "twisted_yatta",
@@ -789,7 +789,7 @@
           "run": 21.85
         }
       },
-      "image": "twisteds/yatta.png"
+      "image": "twisteds/yatta-render.webp"
     },
     {
       "id": "twisted_dandy",
@@ -809,7 +809,7 @@
           "run": 18.4
         }
       },
-      "image": "twisteds/dandy.png",
+      "image": "twisteds/dandy-render.webp",
       "notes": "In The Labs, Twisted Dandy can break walls and a limited amount of cover per floor."
     },
     {
@@ -830,7 +830,7 @@
           "run": 46.0
         }
       },
-      "image": "twisteds/dyle.png",
+      "image": "twisteds/dyle-render.webp",
       "notes": "Standard highest speeds. His maximum chase speed is lower in The Labs."
     },
     {
@@ -894,7 +894,7 @@
           "run": null
         }
       },
-      "image": "twisteds/waxwell.webp",
+      "image": "twisteds/waxwell-render.webp",
       "description": "Normally avoids Toons and leaves a trail that supports other Twisteds. In The Labs, he can hurt Toons while controlled by Dessa.",
       "notes": "Normally avoids Toons. Dessa can control him in The Labs.",
       "noChaseTooltip": "No standard chase speed. In The Labs, Waxwell can hurt Toons while controlled by Dessa. Controlled movement speeds are unverified."
@@ -920,7 +920,7 @@
       },
       "noChaseTooltip": "Ceiling-bound; no ground walk or chase speed. Strikes nearby Toons and then relocates.",
       "description": "Ceiling-bound Rare Twisted. A nearby Toon triggers a grab attempt after a 1.5-second strike delay; Squirm then relocates. No ground chase speed applies.",
-      "image": "twisteds/squirm.png"
+      "image": "twisteds/squirm-render.webp"
     }
   ],
   "metadata": {
