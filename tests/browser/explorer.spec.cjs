@@ -684,3 +684,14 @@ test('Current portraits load in the Toon grid and sorted Twisted profiles', asyn
             .toHaveAttribute('title', /Experimental Bobette.*chase at 25/);
     }
 });
+
+test('Ginger distinguishes uncertain solo cost from extra Ginger increases', async ({ page }) => {
+    await page.locator('[data-toon-id="ginger"]').click();
+    const note = page.locator('.ability-description').filter({ hasText: 'Ginger spends Tapes' });
+    await expect(note).toBeVisible();
+    await expect(note).toContainText('Sources disagree on the base Tape cost');
+    await expect(note).toContainText('Each extra Ginger adds 50 Tapes and 30 seconds.');
+    await expect(note).not.toHaveText(/(75|100) Tapes/);
+    await page.locator('[data-toon-id="boxten"]').click();
+    await expect(note).toHaveCount(0);
+});

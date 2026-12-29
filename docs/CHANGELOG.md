@@ -1,3 +1,7 @@
+## 2026-12-30 - Ginger
+
+- Baked with Care! now flags uncertainty about the base Tape cost for a solo healer. [Ginger's ability panel](https://dandys-world-robloxhorror.fandom.com/wiki/Ginger?oldid=295444) lists 75 Tapes in that case, while the strategy section and the [Abilities table](https://dandys-world-robloxhorror.fandom.com/wiki/Abilities?oldid=294023) list 100. The extra Ginger increases remain unchanged.
+
 ## 2026-12-28 – Portraits and Bobette’s speed note
 
 - Updated Finn, Gigi, Sprout, Tisha and 41 Twisted portraits using the individual Render images linked from the [Toon](https://dandysworldwiki.org/wiki/toons/) and [Twisted](https://dandysworldwiki.org/wiki/twisteds/) rosters. Original artwork belongs to its rights holders, including BlushCrunch Studio.
