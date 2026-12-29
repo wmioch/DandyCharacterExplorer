@@ -695,3 +695,32 @@ test('Ginger distinguishes uncertain solo cost from extra Ginger increases', asy
     await page.locator('[data-toon-id="boxten"]').click();
     await expect(note).toHaveCount(0);
 });
+
+test('Stacked team results fit without Lab cards in normal and Advanced mode', async ({ page }) => {
+    await page.locator('[data-toon-id="ginger"]').click();
+    for (const id of ['ginger', 'soulvester', 'shelly', 'bobette', 'brusha', 'shelly', 'soulvester']) {
+        await page.locator('[data-toon-id="' + id + '"]').dispatchEvent('contextmenu');
+    }
+    const abilities = page.locator('#team-abilities input[type="checkbox"]');
+    await expect(abilities).toHaveCount(6);
+    for (const ability of await abilities.all()) await ability.check();
+    for (const advanced of [false, true]) {
+        if (advanced) {
+            await page.locator('#advanced-mode').click();
+            const health = page.locator('[data-custom-stat="hearts"]');
+            await health.fill('99');
+            await health.press('Tab');
+            await expect(page.locator('.stat-hearts')).toContainText('99');
+        }
+        for (const width of [320, 360, 390, 1366]) {
+            await page.setViewportSize({ width, height: 840 });
+            const clipped = await page.locator('.column-two').evaluate(panel => {
+                const edge = panel.getBoundingClientRect().right;
+                return Array.from(panel.querySelectorAll('.stats-table tbody td')).filter(cell =>
+                    cell.getBoundingClientRect().right > edge + 1 || cell.scrollWidth > cell.clientWidth + 1
+                ).map(cell => cell.textContent);
+            });
+            expect(clipped, 'Stat cell overflow at ' + width).toEqual([]);
+        }
+    }
+});

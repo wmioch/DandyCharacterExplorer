@@ -116,7 +116,6 @@ const UI = {
             group.querySelector('summary span').textContent = count ? ` · ${count} active` : '';
             total += count;
         });
-        document.querySelector('.stats-display-compact').classList.toggle('lab-active', total > 0);
         document.querySelector('[data-card="timesUp"]').disabled = total > 0;
         document.getElementById('lab-clear').disabled = !total;
         document.getElementById('lab-summary').textContent = cards.timesUp

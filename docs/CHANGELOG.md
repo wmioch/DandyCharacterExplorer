@@ -1,4 +1,6 @@
-## 2026-12-30 - Ginger
+## 2026-12-30 - Ginger and compact stats
+
+- Narrow stat panels now give Base, Mod and Final their own row even without Lab cards. This keeps final values visible with stacked team abilities and Advanced editors.
 
 - Baked with Care! now flags uncertainty about the base Tape cost for a solo healer. [Ginger's ability panel](https://dandys-world-robloxhorror.fandom.com/wiki/Ginger?oldid=295444) lists 75 Tapes in that case, while the strategy section and the [Abilities table](https://dandys-world-robloxhorror.fandom.com/wiki/Abilities?oldid=294023) list 100. The extra Ginger increases remain unchanged.
 

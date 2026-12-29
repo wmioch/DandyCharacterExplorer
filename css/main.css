@@ -1420,29 +1420,29 @@ button.item-grid-item:focus-visible {
     color: white; font-size: 1rem; border-radius: .4rem; max-width: 100%; }
 .lab-panel button:disabled, [data-card="timesUp"]:disabled { opacity: .6; cursor: default; }
 
-/* Stacked Lab results can need more room than a five-column table. */
-.stats-display-compact.lab-active { container-type: inline-size; }
+/* Stacked effects and Advanced editors can need more room than a five-column table. */
+.stats-display-compact { container-type: inline-size; }
 @container (max-width: 440px) {
-    .lab-active .stats-table, .lab-active .stats-table tbody { display: block; }
-    .lab-active .stats-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-    .lab-active .stats-table tr {
+    .stats-display-compact .stats-table, .stats-display-compact .stats-table tbody { display: block; }
+    .stats-display-compact .stats-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    .stats-display-compact .stats-table tr {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         align-items: center;
         padding: .35rem;
         border-top: 1px solid var(--border-color);
     }
-    .lab-active .stats-table td { border: 0; padding: .12rem; }
-    .lab-active .stat-name { grid-column: span 2; color: white; font-size: .95rem; }
-    .lab-active .stat-stars { text-align: right; }
-    .lab-active td[colspan] { grid-column: 1 / -1; }
-    .lab-active .stat-base::before { content: 'Base'; }
-    .lab-active .stat-modifier::before { content: 'Mod'; }
-    .lab-active .stat-final::before { content: 'Final'; }
-    .lab-active .stats-table td:nth-child(n+3)::before {
+    .stats-display-compact .stats-table td { border: 0; padding: .12rem; }
+    .stats-display-compact .stat-name { grid-column: span 2; color: white; font-size: .95rem; }
+    .stats-display-compact .stat-stars { text-align: right; }
+    .stats-display-compact td[colspan] { grid-column: 1 / -1; }
+    .stats-display-compact .stat-base::before { content: 'Base'; }
+    .stats-display-compact .stat-modifier::before { content: 'Mod'; }
+    .stats-display-compact .stat-final::before { content: 'Final'; }
+    .stats-display-compact .stats-table td:nth-child(n+3)::before {
         display: block; color: var(--text-secondary); font: .8rem/1.5 sans-serif;
     }
-    .lab-active .stat-base:not(.positive, .negative) { color: var(--text-secondary); }
-    .lab-active .stat-final { font-size: .95rem; }
-    .lab-active .stat-final span { display: block; }
+    .stats-display-compact .stat-base:not(.positive, .negative) { color: var(--text-secondary); }
+    .stats-display-compact .stat-final { font-size: .95rem; }
+    .stats-display-compact .stat-final span { display: block; }
 }
